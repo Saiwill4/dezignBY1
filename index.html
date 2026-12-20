@@ -3,49 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PORTFOLIO — Графический дизайн • Зимняя коллекция</title>
+  <title>WINTER TRAIL — Портфолио графического дизайнера</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* === СВЕТЛАЯ ПАЛИТРА «УТРЕННИЙ ИНЕЙ» === */
     :root {
-      --bg: #f6f9fc;
-      --bg-grad: radial-gradient(circle at 18% 12%, #ffffff 0%, #eef5fb 48%, #e6eff7 100%);
-      --surface: rgba(255, 255, 255, 0.76);
-      --surface-solid: #ffffff;
-      --surface-soft: rgba(232, 241, 249, 0.6);
-      --ink: #172536;
-      --muted: #667b90;
-      --accent: #3d6f94;
-      --accent-soft: rgba(61, 111, 148, 0.12);
-      --silver: #9eb7cc;
-      --line: rgba(23, 37, 54, 0.12);
-      --line-strong: rgba(23, 37, 54, 0.28);
-      --shadow: rgba(23, 45, 72, 0.08);
-      --shadow-deep: rgba(23, 45, 72, 0.14);
-      --crystal: 61, 111, 148;
-      --snow: 130, 168, 200;
-    }
-
-    /* === ТЁМНАЯ ПАЛИТРА «ЗИМНИЕ СУМЕРКИ» === */
-    body[data-mode="twilight"] {
-      --bg: #0c1420;
-      --bg-grad: radial-gradient(circle at 50% 0%, #17263b 0%, #0d1624 55%, #080e18 100%);
-      --surface: rgba(21, 34, 52, 0.62);
-      --surface-solid: #142133;
-      --surface-soft: rgba(28, 45, 68, 0.55);
-      --ink: #eef4fa;
-      --muted: #8ea5bc;
-      --accent: #a5d3f2;
-      --accent-soft: rgba(165, 211, 242, 0.14);
-      --silver: #6986a3;
-      --line: rgba(220, 236, 250, 0.14);
-      --line-strong: rgba(220, 236, 250, 0.34);
-      --shadow: rgba(0, 0, 0, 0.35);
-      --shadow-deep: rgba(0, 0, 0, 0.55);
-      --crystal: 186, 224, 250;
-      --snow: 224, 240, 255;
+      --night: #081320;
+      --pine-mid: #142a40;
+      --snow-bg: #eef4fa;
+      --snow-white: #ffffff;
+      --ink-dark: #162638;
+      --ink-muted: #5c748c;
+      --ice-deep: #091826;
+      --ice-glow: #8ad4f5;
+      --ice-bright: #e0f4ff;
+      --lantern: #f5b971;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,997 +26,915 @@
 
     body {
       font-family: "Manrope", sans-serif;
-      background: var(--bg-grad);
-      background-attachment: fixed;
-      color: var(--ink);
-      line-height: 1.65;
+      background: var(--night);
+      color: var(--ice-bright);
+      line-height: 1.6;
       overflow-x: hidden;
-      transition: color 0.45s ease, background 0.45s ease;
     }
 
     .serif { font-family: "Cormorant Garamond", Georgia, serif; }
     .mono { font-family: "JetBrains Mono", monospace; }
 
-    /* Холст невесомого снега, искр курсора и растущих ледяных кристаллов */
-    #crystalCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .page-layer { position: relative; z-index: 2; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+    /* Снег на двух слоях: дальний (за макетами) и ближний (поверх всего для глубины) */
+    #snowBack { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    #snowFront { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
 
-    /* Ненавязчивая подсказка в углу */
-    .frost-whisper {
-      position: fixed; left: 24px; bottom: 18px; z-index: 40;
-      background: var(--surface); backdrop-filter: blur(10px);
-      border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
-      font-size: 11px; letter-spacing: 0.08em; color: var(--muted);
-      cursor: pointer; transition: 0.25s; box-shadow: 0 8px 24px var(--shadow);
-    }
-    .frost-whisper:hover { border-color: var(--accent); color: var(--ink); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 10; }
 
-    /* === ВЕРХНЯЯ НАВИГАЦИЯ === */
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    /* === ТОНКАЯ ПЛАВАЮЩАЯ НАВИГАЦИЯ === */
+    .floating-nav {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 50;
+      display: flex; align-items: center; gap: 22px; padding: 9px 22px; border-radius: 999px;
+      background: rgba(8, 19, 32, 0.62); backdrop-filter: blur(14px);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+      transition: background 0.35s, border-color 0.35s;
     }
-    .topbar-inner {
-      max-width: 1140px; margin: 0 auto; padding: 0 28px; height: 64px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    .floating-nav a {
+      text-decoration: none; color: rgba(224, 244, 255, 0.78);
+      font-family: "JetBrains Mono", monospace; font-size: 10px;
+      letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.2s; white-space: nowrap;
     }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
-      font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase;
-    }
-    .brand-star { color: var(--accent); font-size: 14px; }
-
-    .nav-links { display: flex; gap: 24px; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 400;
-      letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.25s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-
-    .mode-btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px;
-      border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
-      color: var(--muted); font-family: inherit; font-size: 11px; letter-spacing: 0.1em;
-      text-transform: uppercase; cursor: pointer; transition: 0.25s;
-    }
-    .mode-btn:hover { border-color: var(--accent); color: var(--ink); }
-
-    /* === ГЛАВНЫЙ ЭКРАН === */
-    .hero { padding: 72px 0 64px; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 48px; align-items: center; }
-
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 12px; margin-bottom: 22px;
-      font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent);
-    }
-    .hero-eyebrow::before, .hero-eyebrow::after { content: ""; width: 22px; height: 1px; background: var(--silver); }
-
-    h1 {
-      font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 6.2vw, 78px);
-      font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 22px; color: var(--ink);
-    }
-    h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
-
-    .hero-lead { font-size: 15px; font-weight: 300; color: var(--muted); max-width: 490px; margin-bottom: 34px; }
-    .hero-lead strong { color: var(--ink); font-weight: 500; }
-
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px;
-      border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--surface-solid);
-      text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
-      text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
-    }
-    .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 28px var(--shadow-deep); }
-    body[data-mode="twilight"] .btn:hover { color: #0c1420; }
-    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-    .btn-ghost:hover { background: var(--surface); border-color: var(--ink); color: var(--ink); }
-
-    /* Ажурный интерактивный кристалл в шапке */
-    .medallion-col { display: flex; flex-direction: column; align-items: center; gap: 18px; perspective: 1000px; }
-    .crystal-medallion {
-      position: relative; width: 320px; height: 320px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 38% 32%, rgba(255,255,255,0.85), var(--surface) 60%, transparent 100%);
-      border: 1px solid var(--line); box-shadow: 0 24px 64px var(--shadow), inset 0 0 40px rgba(255,255,255,0.45);
-      cursor: pointer; user-select: none; transform-style: preserve-3d;
-      transition: transform 0.2s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-    body[data-mode="twilight"] .crystal-medallion {
-      background: radial-gradient(circle at 38% 32%, rgba(165,211,242,0.16), rgba(18,31,48,0.6) 65%, transparent 100%);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.45), inset 0 0 36px rgba(165,211,242,0.12);
-    }
-    .crystal-medallion:hover { border-color: var(--accent); box-shadow: 0 28px 72px var(--shadow-deep); }
-
-    /* Тонкие орбитальные кольца вокруг кристалла */
-    .crystal-medallion::before {
-      content: ""; position: absolute; inset: -14px; border-radius: 50%;
-      border: 1px dashed var(--line); pointer-events: none;
-      animation: orbitSlow 46s linear infinite;
-    }
-    .crystal-medallion::after {
-      content: ""; position: absolute; inset: 12px; border-radius: 50%;
-      border: 1px solid var(--line); pointer-events: none;
-    }
-    @keyframes orbitSlow { to { transform: rotate(360deg); } }
-
-    .filigree-svg {
-      width: 226px; height: 226px; color: var(--accent);
-      animation: crystalTurn 52s linear infinite;
-      transition: filter 0.4s ease, transform 0.4s ease;
-    }
-    .crystal-medallion.chime .filigree-svg { filter: drop-shadow(0 0 18px rgba(var(--crystal), 0.75)); }
-    @keyframes crystalTurn { to { transform: rotate(360deg); } }
-
-    .medallion-caption {
-      font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px;
-      color: var(--muted); text-align: center; min-height: 24px; transition: opacity 0.3s;
+    .floating-nav a:hover { color: #fff; }
+    .nav-brand { font-family: "Cormorant Garamond", serif !important; font-size: 16px !important; font-weight: 600; color: #fff !important; letter-spacing: 0.12em !important; }
+    .weather-pill {
+      font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ice-glow); padding-left: 14px;
+      border-left: 1px solid rgba(186, 230, 253, 0.24); white-space: nowrap;
     }
 
-    /* Тонкий орнаментальный разделитель */
-    .grace-divider {
-      display: flex; align-items: center; justify-content: center; gap: 16px;
-      max-width: 320px; margin: 0 auto; color: var(--silver); font-size: 12px;
-    }
-    .grace-divider::before, .grace-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
-
-    /* === СЕКЦИИ === */
-    section { padding: 84px 0; position: relative; }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.85s ease, transform 0.85s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    .sec-num {
-      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--accent);
-    }
-    h2 {
-      font-family: "Cormorant Garamond", serif; font-size: clamp(32px, 4.4vw, 48px);
-      font-weight: 500; line-height: 1.08; margin-bottom: 14px; color: var(--ink);
-    }
-    h2 em { font-style: italic; color: var(--accent); }
-    .sec-desc { font-size: 14px; font-weight: 300; color: var(--muted); margin-bottom: 16px; }
-    .prepress-note {
-      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 10px;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-      border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; margin-bottom: 20px;
+    /* ============================================================
+       1. ШАПКА: ЗИМНИЙ ЛЕС С МНОГОСЛОЙНЫМ ПАРАЛЛАКСОМ
+    ============================================================ */
+    .forest-hero {
+      position: relative; min-height: 102vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+      background: linear-gradient(180deg, #06101c 0%, #10243a 42%, #244767 74%, #6a92b0 100%);
     }
 
-    .split { display: grid; grid-template-columns: 1.14fr 0.96fr; gap: 52px; align-items: center; }
-    .split.rev { grid-template-columns: 0.96fr 1.14fr; }
-
-    /* Изящный прайс-лист с волосяными линиями */
-    .price-list { border-top: 1px solid var(--line-strong); margin-bottom: 18px; }
-    .price-item {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
-      padding: 15px 14px; border-bottom: 1px solid var(--line); border-left: 2px solid transparent;
-      cursor: pointer; transition: 0.25s ease;
+    /* Луна и мягкое сияние неба */
+    .moon-glow {
+      position: absolute; top: 14%; right: 18%; width: 110px; height: 110px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #ffffff 0%, #dff2ff 55%, rgba(186,230,253,0) 72%);
+      box-shadow: 0 0 90px 28px rgba(186, 230, 253, 0.25);
+      pointer-events: none; z-index: 1;
     }
-    .price-item:hover { background: var(--accent-soft); }
-    .price-item.selected { background: var(--surface); border-left-color: var(--accent); box-shadow: 0 8px 24px var(--shadow); }
-    .price-name { font-size: 14px; font-weight: 500; color: var(--ink); }
-    .price-note { font-size: 12px; font-weight: 300; color: var(--muted); margin-top: 2px; }
-    .price-val { font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 600; white-space: nowrap; color: var(--ink); }
-    .price-val span { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--accent); font-weight: 400; margin-left: 2px; }
 
-    .addons-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .addon-chip {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--muted); font-family: inherit;
-      font-size: 11px; letter-spacing: 0.04em; cursor: pointer; transition: 0.22s;
+    /* Слои леса */
+    .forest-layer {
+      position: absolute; left: -3%; right: -3%; bottom: -2px; width: 106%;
+      pointer-events: none; will-change: transform;
     }
-    .addon-chip:hover { border-color: var(--accent); color: var(--ink); }
-    .addon-chip.active { border-color: var(--accent); background: var(--accent); color: #fff; }
-    body[data-mode="twilight"] .addon-chip.active { color: #0c1420; }
+    .forest-layer svg { width: 100%; height: auto; display: block; }
+    .layer-mountains { z-index: 2; bottom: 110px; opacity: 0.55; }
+    .layer-pines-far { z-index: 4; bottom: 52px; }
+    .layer-pines-mid { z-index: 6; bottom: 14px; }
+    .layer-pines-near { z-index: 9; bottom: -4px; }
 
-    .order-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-    .order-lbl { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-    .order-sum { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 600; line-height: 1.1; }
-    .order-sum span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent); }
+    .hero-content {
+      position: relative; z-index: 8; max-width: 760px; padding: 0 24px 120px;
+      will-change: transform, opacity;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--ice-glow);
+    }
+    .hero-tag::before, .hero-tag::after { content: ""; width: 24px; height: 1px; background: rgba(186,230,253,0.45); }
 
-    .mini-btn {
-      padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--muted); font-family: inherit;
-      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: 0.22s;
+    .hero-content h1 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(48px, 8vw, 94px);
+      font-weight: 400; line-height: 0.96; color: #f6fbff; margin-bottom: 20px;
+      text-shadow: 0 14px 45px rgba(4, 12, 22, 0.55);
     }
-    .mini-btn:hover { border-color: var(--accent); color: var(--ink); }
-    .mini-btn.active { border-color: var(--ink); background: var(--ink); color: var(--surface-solid); }
-    .stage-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .circle-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
-      background: var(--surface); color: var(--ink); font-size: 14px; cursor: pointer; transition: 0.22s;
+    .hero-content h1 em { font-style: italic; color: #bfe5ff; }
+    .hero-sub {
+      font-size: 15px; font-weight: 300; color: rgba(224, 244, 255, 0.82);
+      max-width: 500px; margin: 0 auto 30px;
     }
-    .circle-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--surface-solid); }
-    .stage-hint { font-size: 11px; font-style: italic; font-family: "Cormorant Garamond", serif; font-size: 15px; color: var(--muted); }
+    .btn-light {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px;
+      border: 1px solid rgba(224, 244, 255, 0.65); background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px); color: #fff; text-decoration: none;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; transition: 0.28s; cursor: pointer;
+    }
+    .btn-light:hover { background: #fff; color: var(--night); box-shadow: 0 12px 32px rgba(0,0,0,0.35); transform: translateY(-2px); }
 
-    /* === 01. ВИЗИТКИ (ВОЗДУШНАЯ 3D-КАРУСЕЛЬ НА ФОНЕ) === */
-    .bc-stage {
-      position: relative; width: 100%; height: 350px; perspective: 1150px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: grab; user-select: none; touch-action: pan-y; overflow: hidden;
+    /* ============================================================
+       2. КОРОТКАЯ МЕТЕЛЬ (АТМОСФЕРНЫЙ ПЕРЕХОД ИЗ ЛЕСА В СУГРОБЫ)
+    ============================================================ */
+    .blizzard-zone {
+      position: relative; min-height: 62vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; padding: 90px 24px;
+      background: linear-gradient(180deg, #07121e 0%, #2a4763 32%, #9ab7cf 68%, var(--snow-bg) 100%);
     }
-    .bc-stage.dragging { cursor: grabbing; }
-    .bc-card {
-      position: absolute; width: 276px; height: 156px; border-radius: 10px; overflow: hidden;
-      background: var(--surface-solid); border: 1px solid var(--line);
-      box-shadow: 0 22px 48px var(--shadow-deep); padding: 18px 20px;
+    /* Вихревые полосы пурги */
+    .wind-veil {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0.45;
+      background: repeating-linear-gradient(
+        -14deg,
+        transparent 0 46px,
+        rgba(255, 255, 255, 0.22) 46px 49px,
+        transparent 49px 110px
+      );
+      animation: windSweep 3.2s linear infinite;
+    }
+    @keyframes windSweep { from { background-position: 0 0; } to { background-position: 420px 104px; } }
+
+    .blizzard-text { position: relative; z-index: 12; max-width: 680px; }
+    .blizzard-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(255, 255, 255, 0.85); margin-bottom: 14px;
+    }
+    .blizzard-text h2 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(32px, 5vw, 56px);
+      font-weight: 400; font-style: italic; line-height: 1.1; color: #fff;
+      text-shadow: 0 8px 34px rgba(10, 26, 44, 0.35);
+    }
+
+    /* ============================================================
+       3. МАКЕТЫ В СНЕГУ (СУГРОБЫ: ВИЗИТКИ, ФЛАЕРЫ, ДОРХЕНГЕРЫ)
+    ============================================================ */
+    .snowfield-zone {
+      position: relative; background: linear-gradient(180deg, var(--snow-bg) 0%, #e4eef7 60%, #dce9f5 100%);
+      color: var(--ink-dark); padding: 70px 0 110px; overflow: hidden;
+    }
+
+    .zone-header { text-align: center; max-width: 620px; margin: 0 auto 54px; }
+    .zone-eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.26em;
+      text-transform: uppercase; color: #3b6b8f; margin-bottom: 10px;
+    }
+    .zone-header h2 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(34px, 5vw, 56px);
+      font-weight: 500; line-height: 1.06; margin-bottom: 12px;
+    }
+    .zone-header h2 em { font-style: italic; color: #3b6b8f; }
+    .zone-header p { font-size: 14px; color: var(--ink-muted); font-weight: 300; }
+
+    /* Поляна макетов, утопленных в сугробах */
+    .drifts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; align-items: end;
+      position: relative; z-index: 12; margin-bottom: 52px;
+    }
+
+    .snow-card-wrap {
+      position: relative; padding-bottom: 26px; cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .snow-card-wrap:nth-child(2) { transform: translateY(-22px); }
+    .snow-card-wrap:nth-child(5) { transform: translateY(-16px); }
+    .snow-card-wrap:hover { transform: translateY(-14px) !important; z-index: 20; }
+
+    /* Сугроб, в котором утоплен нижний край карточки */
+    .snow-pillow {
+      position: absolute; left: -12%; right: -12%; bottom: -4px; height: 56px; z-index: 6;
+      background: radial-gradient(ellipse 68% 90% at 50% 95%, #ffffff 48%, rgba(255,255,255,0.88) 68%, transparent 82%);
+      pointer-events: none;
+    }
+    /* Шапка свежего снега на верхней грани макета (стряхивается при наведении!) */
+    .snow-cap {
+      position: absolute; top: -7px; left: 10px; right: 10px; height: 18px; z-index: 7;
+      background: linear-gradient(180deg, #ffffff 45%, rgba(236, 245, 253, 0.95) 100%);
+      border-radius: 50% 50% 40% 40% / 80% 80% 35% 35%;
+      box-shadow: 0 3px 8px rgba(34, 65, 96, 0.12);
+      pointer-events: none; transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .snow-card-wrap.shaken .snow-cap,
+    .snow-card-wrap:hover .snow-cap { opacity: 0.15; transform: translateY(-5px) scaleX(0.92); }
+
+    .snow-card {
+      position: relative; background: #fff; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(22, 38, 56, 0.1);
+      box-shadow: 0 22px 46px rgba(24, 52, 82, 0.13);
       display: flex; flex-direction: column; justify-content: space-between;
-      will-change: transform, opacity; transition: border-color 0.25s;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
-    .bc-card:hover { border-color: var(--accent); }
-    .bc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .ph-top { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.14em; color: var(--muted); }
-    .ph-title { font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 500; border-top: 1px solid var(--line); padding-top: 8px; }
+    .snow-card-wrap:hover .snow-card { box-shadow: 0 30px 60px rgba(24, 52, 82, 0.22); border-color: rgba(59, 107, 143, 0.45); }
+    .snow-card.ratio-biz { aspect-ratio: 9 / 5.4; }
+    .snow-card.ratio-tall { aspect-ratio: 99 / 175; max-width: 240px; margin: 0 auto; width: 100%; }
 
-    /* === 02. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ (ДВЕ СТОПКИ НА ФОНЕ) === */
-    .stacks-scene { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 16px 6px; }
-    .stack-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .stack-label { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: var(--muted); }
-    .card-stack { position: relative; width: 192px; height: 348px; cursor: pointer; user-select: none; }
-    .stack-item {
-      position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
-      background: var(--surface-solid); border: 1px solid var(--line); box-shadow: 0 18px 40px var(--shadow-deep);
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: center 80%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.25s;
-    }
-    .stack-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .stack-item[data-pos="0"] { z-index: 4; transform: translate(0, 0) rotate(0deg) scale(1); border-color: var(--line-strong); }
-    .stack-item[data-pos="1"] { z-index: 3; transform: translate(15px, 8px) rotate(5.5deg) scale(0.95); opacity: 0.88; }
-    .stack-item[data-pos="2"] { z-index: 2; transform: translate(-15px, 14px) rotate(-5.5deg) scale(0.9); opacity: 0.68; }
-    .card-stack:hover .stack-item[data-pos="0"] { transform: translateY(-6px) scale(1.02); border-color: var(--accent); }
-    .card-stack:hover .stack-item[data-pos="1"] { transform: translate(32px, 10px) rotate(10deg) scale(0.96); }
-    .card-stack:hover .stack-item[data-pos="2"] { transform: translate(-32px, 12px) rotate(-10deg) scale(0.92); }
-
-    .doorhanger-item {
-      border: none; padding-top: 118px;
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L100 46 V206 Q100 220 86 220 H14 Q0 220 0 206 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L100 46 V206 Q100 220 86 220 H14 Q0 220 0 206 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
+    /* Вырез под дверную ручку для дорхенгера прямо в снегу */
+    .snow-card.doorhanger-cut {
+      border: none;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 210' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V35 L66.3 43.4 A18 18 0 1 0 67.7 54.1 L100 45 V196 Q100 210 86 210 H14 Q0 210 0 196 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 210' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V35 L66.3 43.4 A18 18 0 1 0 67.7 54.1 L100 45 V196 Q100 210 86 210 H14 Q0 210 0 196 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
       -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
     }
-    .dh-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-    .zoom-badge {
-      position: absolute; bottom: 12px; right: 12px; z-index: 6; width: 30px; height: 30px; border-radius: 50%;
-      border: 1px solid var(--line-strong); background: var(--surface-solid); color: var(--ink);
-      display: none; align-items: center; justify-content: center; font-size: 12px; cursor: pointer;
-    }
-    .has-img .zoom-badge { display: flex; }
-
-    /* === 03. 3D-БУКЛЕТ И ЛИСТОВКИ === */
-    .booklet-stage { min-height: 344px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-    .trifold-scene { width: 100%; max-width: 520px; height: 286px; perspective: 1450px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .trifold-wrap { display: flex; width: 100%; height: 266px; transform-style: preserve-3d; }
-    .tri-panel {
-      position: relative; flex: 1; height: 100%; background: var(--surface-solid);
-      border: 1px solid var(--line); padding: 18px 14px;
+    .snow-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-ph {
+      position: relative; z-index: 2; padding: 20px; height: 100%;
       display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+      background: linear-gradient(150deg, #ffffff 0%, #f1f6fb 100%);
+    }
+    .doorhanger-cut .card-ph { padding-top: 112px; }
+    .card-ph-top { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #4b789a; display: flex; justify-content: space-between; }
+    .card-ph-name { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 500; color: var(--ink-dark); border-top: 1px solid rgba(22,38,56,0.1); padding-top: 8px; }
+    .card-caption {
+      position: relative; z-index: 8; text-align: center; margin-top: 10px;
+      font-size: 12px; color: var(--ink-muted);
+    }
+    .card-caption b { color: var(--ink-dark); font-weight: 600; }
+
+    /* Тонкая полоска цен прямо под сугробами */
+    .drift-price-strip {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 14px;
+      position: relative; z-index: 14;
+    }
+    .price-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(22, 38, 56, 0.12); font-size: 12px; color: var(--ink-dark);
+      box-shadow: 0 10px 24px rgba(24, 52, 82, 0.08);
+    }
+    .price-pill span { font-family: "JetBrains Mono", monospace; font-weight: 600; color: #2e5f85; }
+
+    /* ============================================================
+       4. ДВИЖУЩИЕСЯ МАКЕТЫ ПРИ ПРОКРУТКЕ + 3D-БУКЛЕТ В ВОЗДУХЕ
+    ============================================================ */
+    .drift-motion-zone {
+      position: relative; padding: 90px 0 120px; overflow: hidden;
+      background: linear-gradient(180deg, #dce9f5 0%, #c6dced 45%, #5a82a3 84%, #10263b 100%);
+      color: var(--ink-dark);
+    }
+
+    /* Горизонтальные ленты макетов, скользящие от скролла */
+    .scroll-track-wrap { overflow: hidden; padding: 18px 0; position: relative; z-index: 12; }
+    .scroll-track {
+      display: flex; gap: 26px; width: max-content; will-change: transform;
+      padding: 8px 0;
+    }
+    .glide-card {
+      position: relative; width: 250px; height: 170px; border-radius: 12px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 44px rgba(14, 34, 54, 0.16); cursor: pointer; flex-shrink: 0;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glide-card.tall { width: 196px; height: 266px; }
+    .glide-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 28px 56px rgba(14, 34, 54, 0.25); z-index: 10; }
+    .glide-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* 3D-евробуклет в 3 сложения прямо в центре потока */
+    .booklet-showcase {
+      max-width: 960px; margin: 54px auto 12px; padding: 0 24px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 42px; align-items: center;
+      position: relative; z-index: 14;
+    }
+    .trifold-scene { width: 100%; height: 278px; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .trifold-wrap { display: flex; width: 100%; height: 258px; transform-style: preserve-3d; }
+    .tri-panel {
+      position: relative; flex: 1; height: 100%; background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(22, 38, 56, 0.14); padding: 18px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
       background-size: 300% 100%; background-repeat: no-repeat; overflow: hidden;
-      box-shadow: 0 20px 40px var(--shadow);
+      box-shadow: 0 24px 48px rgba(10, 26, 44, 0.22);
     }
     .tri-panel.p-left { transform-origin: right center; border-radius: 8px 0 0 8px; background-position: 0% 50%; }
     .tri-panel.p-mid { z-index: 2; background-position: 50% 50%; }
     .tri-panel.p-right { transform-origin: left center; border-radius: 0 8px 8px 0; background-position: 100% 50%; }
     .trifold-scene.folded .tri-panel.p-left { transform: rotateY(50deg); filter: brightness(0.95); }
-    .trifold-scene.folded .tri-panel.p-right { transform: rotateY(-54deg); filter: brightness(0.91); }
+    .trifold-scene.folded .tri-panel.p-right { transform: rotateY(-54deg); filter: brightness(0.9); }
     .trifold-scene.folded:hover .tri-panel.p-left { transform: rotateY(20deg); filter: brightness(0.99); }
     .trifold-scene.folded:hover .tri-panel.p-right { transform: rotateY(-22deg); filter: brightness(0.98); }
     .trifold-scene:not(.folded) .tri-panel { transform: rotateY(0deg); filter: brightness(1); }
     .trifold-wrap.img-loaded .tri-ph { opacity: 0; }
-    .tri-num { font-family: "JetBrains Mono", monospace; font-size: 9px; color: var(--accent); }
-    .tri-heading { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 500; margin-top: 6px; }
-    .tri-lines { display: flex; flex-direction: column; gap: 6px; }
-    .tri-lines span { height: 1.5px; background: var(--line); }
 
-    .leaflets-deck { display: none; position: relative; width: 100%; max-width: 490px; height: 286px; align-items: center; justify-content: center; }
-    .leaflets-deck.active { display: flex; }
-    .trifold-scene.hidden { display: none; }
-    .leaflet-card {
-      position: absolute; width: 190px; height: 262px; border-radius: 10px; overflow: hidden;
-      background: var(--surface-solid); border: 1px solid var(--line); box-shadow: 0 20px 44px var(--shadow-deep);
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; user-select: none;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.25s;
+    .booklet-copy { color: #f1f8ff; text-shadow: 0 4px 20px rgba(8, 19, 32, 0.35); }
+    .booklet-copy h3 { font-family: "Cormorant Garamond", serif; font-size: 36px; font-weight: 500; line-height: 1.08; margin-bottom: 10px; }
+    .booklet-copy p { font-size: 14px; opacity: 0.9; margin-bottom: 18px; font-weight: 300; }
+    .mini-pill-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(8, 19, 32, 0.35); backdrop-filter: blur(8px); color: #fff;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; cursor: pointer; transition: 0.2s;
     }
-    .leaflet-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .leaflet-card[data-pos="0"] { transform: translate3d(-124px, 12px, 0) rotate(-6.5deg) scale(0.88); z-index: 2; opacity: 0.78; }
-    .leaflet-card[data-pos="1"] { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); z-index: 6; opacity: 1; border-color: var(--line-strong); }
-    .leaflet-card[data-pos="2"] { transform: translate3d(124px, 12px, 0) rotate(6.5deg) scale(0.88); z-index: 2; opacity: 0.78; }
-    .leaflet-card[data-pos="0"]:hover { transform: translate3d(-130px, 0, 0) rotate(-4.5deg) scale(0.92); opacity: 0.98; }
-    .leaflet-card[data-pos="1"]:hover { transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03); border-color: var(--accent); }
-    .leaflet-card[data-pos="2"]:hover { transform: translate3d(130px, 0, 0) rotate(4.5deg) scale(0.92); opacity: 0.98; }
+    .mini-pill-btn:hover, .mini-pill-btn.active { background: #fff; color: var(--night); }
 
-    /* === 04. ОТРИСОВКА В ВЕКТОР (ШТОРКА) === */
+    /* ============================================================
+       5. ЗАМЁРЗШЕЕ ОЗЕРО: МАКЕТЫ НА ЛЬДУ (СКОЛЬЗЯТ ОТ ТОЛЧКА!)
+    ============================================================ */
+    .lake-zone {
+      position: relative; padding: 90px 0 110px; overflow: hidden;
+      background: radial-gradient(ellipse 95% 70% at 50% 35%, #163754 0%, #0b2034 55%, #071320 100%);
+      color: var(--ice-bright);
+    }
+    /* Глянцевые отблески льда */
+    .lake-zone::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        linear-gradient(118deg, transparent 22%, rgba(186, 230, 253, 0.06) 28%, transparent 34%),
+        linear-gradient(118deg, transparent 58%, rgba(186, 230, 253, 0.05) 63%, transparent 69%);
+    }
+
+    .lake-zone .zone-eyebrow { color: var(--ice-glow); }
+    .lake-zone .zone-header h2 em { color: var(--ice-glow); }
+    .lake-zone .zone-header p { color: rgba(204, 232, 248, 0.72); }
+
+    /* Поле льда с физикой скольжения и трещинами по клику */
+    .ice-rink {
+      position: relative; width: 100%; height: 500px; border-radius: 26px; overflow: hidden;
+      border: 1px solid rgba(186, 230, 253, 0.26);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(112, 198, 240, 0.16) 0%, rgba(11, 30, 48, 0.82) 70%, rgba(6, 17, 29, 0.94) 100%);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 0 60px rgba(138, 212, 245, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      margin-bottom: 16px; cursor: crosshair; z-index: 12;
+    }
+    #iceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+    .ice-card {
+      position: absolute; width: 186px; border-radius: 10px;
+      background: rgba(16, 39, 60, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(186, 230, 253, 0.38);
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(138, 212, 245, 0.14);
+      cursor: grab; user-select: none; touch-action: none; z-index: 5;
+      will-change: transform;
+      /* Нежное отражение карточки во льду */
+      -webkit-box-reflect: below 4px linear-gradient(transparent 55%, rgba(255, 255, 255, 0.22));
+    }
+    .ice-card.grabbing { cursor: grabbing; border-color: #fff; box-shadow: 0 28px 56px rgba(138, 212, 245, 0.35); z-index: 25; }
+    .ice-thumb {
+      position: relative; width: 100%; height: 118px; overflow: hidden; border-radius: 9px 9px 0 0;
+      background: linear-gradient(145deg, rgba(35, 76, 110, 0.65), rgba(10, 26, 42, 0.85));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ice-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ice-ph { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(186, 230, 253, 0.65); }
+    .ice-meta { padding: 10px 12px; }
+    .ice-cat { font-family: "JetBrains Mono", monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice-glow); }
+    .ice-title { font-family: "Cormorant Garamond", serif; font-size: 18px; font-weight: 500; color: #fff; line-height: 1.2; }
+
+    .ice-controls {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 72px; position: relative; z-index: 14;
+    }
+    .ice-hint { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: rgba(204, 232, 248, 0.78); }
+
+    /* Ледяная линза: Отрисовка в вектор прямо на озере */
+    .vector-on-ice {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 46px; align-items: center;
+      position: relative; z-index: 14;
+    }
     .compare-box {
-      position: relative; width: 100%; height: 364px; border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--line-strong); background: var(--surface-solid);
-      box-shadow: 0 24px 56px var(--shadow-deep); cursor: ew-resize; user-select: none; touch-action: pan-y; --pos: 52%;
+      position: relative; width: 100%; height: 340px; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(186, 230, 253, 0.34); background: #071626;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); cursor: ew-resize; user-select: none; touch-action: pan-y; --pos: 52%;
     }
     .compare-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .compare-after {
       background:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px),
-        var(--surface-solid);
-      background-size: 24px 24px;
+        linear-gradient(rgba(186, 230, 253, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(186, 230, 253, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, #11304d 0%, #071525 100%);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
     }
-    .compare-before { background: var(--surface-soft); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-    .compare-svg { width: 68%; max-width: 290px; height: auto; pointer-events: none; color: var(--ink); }
-    .compare-before .compare-svg { filter: blur(3.6px) contrast(0.82) saturate(0.35); opacity: 0.72; transform: scale(1.015); }
+    .compare-before { background: #0d1d2e; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .compare-svg { width: 66%; max-width: 280px; height: auto; pointer-events: none; color: #e0f4ff; }
+    .compare-before .compare-svg { filter: blur(3.6px) contrast(0.8) saturate(0.4); opacity: 0.72; }
     .compare-box.hide-nodes .vec-nodes { opacity: 0; }
-    .compare-box.wireframe .compare-after .vec-shape { fill: none !important; stroke: var(--accent) !important; stroke-width: 1.4 !important; }
-    .vec-nodes { transition: opacity 0.25s; }
+    .compare-box.wireframe .compare-after .vec-shape { fill: none !important; stroke: #8ad4f5 !important; stroke-width: 1.5 !important; }
     .compare-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; pointer-events: none; }
     .compare-photo.loaded { display: block; }
     .compare-photo.loaded + .compare-svg { display: none; }
-
     .compare-badge {
-      position: absolute; top: 14px; z-index: 4; padding: 4px 12px; border-radius: 999px;
+      position: absolute; top: 12px; z-index: 4; padding: 4px 11px; border-radius: 999px;
       font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.14em;
-      text-transform: uppercase; background: var(--surface); backdrop-filter: blur(8px);
-      border: 1px solid var(--line); pointer-events: none;
+      text-transform: uppercase; background: rgba(7, 20, 34, 0.8); border: 1px solid rgba(186,230,253,0.28); pointer-events: none;
     }
-    .badge-before { left: 14px; color: var(--muted); }
-    .badge-after { right: 14px; color: var(--accent); border-color: var(--accent); }
-    .compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1.5px; background: var(--accent); z-index: 6; pointer-events: none; transform: translateX(-50%); }
+    .badge-before { left: 12px; color: rgba(204,232,248,0.65); }
+    .badge-after { right: 12px; color: var(--ice-glow); border-color: var(--ice-glow); }
+    .compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1.5px; background: var(--ice-glow); box-shadow: 0 0 16px var(--ice-glow); z-index: 6; pointer-events: none; transform: translateX(-50%); }
     .compare-knob {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 38px; height: 38px; border-radius: 50%; background: var(--surface-solid);
-      border: 1.5px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center;
-      font-size: 13px; box-shadow: 0 8px 24px var(--shadow-deep);
+      width: 38px; height: 38px; border-radius: 50%; background: #091826;
+      border: 1.5px solid var(--ice-glow); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px;
     }
 
-    /* === 05. ПРОЧЕЕ РАЗНОЕ («ЗИМНИЙ АРХИВ») === */
-    .misc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
-    .misc-board {
-      position: relative; width: 100%; min-height: 465px; margin-bottom: 30px;
-      border-radius: 18px; border: 1px solid var(--line);
-      background: var(--surface); backdrop-filter: blur(8px); overflow: hidden;
-    }
-    .misc-item {
-      position: absolute; width: 188px; border-radius: 10px; overflow: hidden;
-      background: var(--surface-solid); border: 1px solid var(--line);
-      box-shadow: 0 16px 36px var(--shadow-deep); cursor: grab; user-select: none; touch-action: none; z-index: 2;
-      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, border-color 0.25s;
-    }
-    .misc-item.dragging { cursor: grabbing; transition: none; z-index: 30 !important; border-color: var(--accent); }
-    .misc-item:hover { transform: rotate(0deg) scale(1.06) !important; z-index: 20; border-color: var(--accent); }
-    .misc-thumb { position: relative; width: 100%; height: 126px; background: var(--surface-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .misc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .misc-ph { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
-    .misc-body { padding: 12px 14px; }
-    .misc-cat { font-family: "JetBrains Mono", monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
-    .misc-title { font-family: "Cormorant Garamond", serif; font-size: 18px; font-weight: 500; line-height: 1.2; }
-
-    .wide-price-box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; backdrop-filter: blur(10px); }
-    .wide-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; border-top: none; }
-    .wide-price-grid .price-item { flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 10px; border-left-width: 2px; }
-    .wide-price-grid .price-item.selected { border-color: var(--accent); }
-
-    /* === КОНТАКТЫ И ВАЙБКОДЕР-ПЕЧАТЬ === */
-    footer { padding: 78px 0 96px; text-align: center; border-top: 1px solid var(--line); }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 28px 0 46px; }
-    .signature {
-      font-family: "Cormorant Garamond", serif; font-size: 18px; letter-spacing: 0.34em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 30px;
+    /* ============================================================
+       6. ТЁПЛЫЙ БЕРЕГ: ПРАЙС-КАЛЬКУЛЯТОР (BYN) + КОНТАКТЫ
+    ============================================================ */
+    .shore-zone {
+      position: relative; padding: 96px 0 88px; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(245, 185, 113, 0.14) 0%, transparent 48%),
+        linear-gradient(180deg, #071320 0%, #060e18 100%);
+      border-top: 1px solid rgba(186, 230, 253, 0.14);
     }
 
-    .vibe-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .tariff-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .calc-card {
+      max-width: 820px; margin: 0 auto 66px; padding: 30px 32px; border-radius: 20px;
+      background: rgba(12, 27, 44, 0.72); backdrop-filter: blur(12px);
+      border: 1px solid rgba(186, 230, 253, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .calc-list { border-top: 1px solid rgba(186, 230, 253, 0.16); margin-bottom: 18px; }
+    .calc-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+      padding: 14px; border-bottom: 1px solid rgba(186, 230, 253, 0.12);
+      border-left: 2px solid transparent; cursor: pointer; transition: 0.2s;
+    }
+    .calc-row:hover { background: rgba(138, 212, 245, 0.06); }
+    .calc-row.selected { background: rgba(138, 212, 245, 0.12); border-left-color: var(--lantern); }
+    .calc-name { font-size: 14px; font-weight: 500; color: #fff; }
+    .calc-note { font-size: 12px; color: rgba(204, 232, 248, 0.65); font-weight: 300; margin-top: 2px; }
+    .calc-val { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 600; white-space: nowrap; color: #fff; }
+    .calc-val span { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--lantern); margin-left: 3px; }
+
+    .calc-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .calc-total { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 600; }
+    .calc-total span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--lantern); }
+
+    .shore-contacts { text-align: center; }
+    .shore-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 22px 0 42px; }
+    .vibe-wrap { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-top: 26px; }
     .vibe-btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 10px 24px; border-radius: 999px;
-      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
-      font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 18px;
-      cursor: pointer; transition: 0.25s; box-shadow: 0 8px 24px var(--shadow);
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 24px; border-radius: 999px;
+      border: 1px solid rgba(245, 185, 113, 0.45); background: rgba(245, 185, 113, 0.08);
+      color: #fde8cd; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 18px;
+      cursor: pointer; transition: 0.25s;
     }
-    .vibe-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 30px var(--shadow-deep); }
-    .vibe-btn:active { transform: scale(0.97); }
-    .vibe-status { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--muted); min-height: 16px; }
+    .vibe-btn:hover { background: var(--lantern); color: #081320; border-color: var(--lantern); box-shadow: 0 0 26px rgba(245,185,113,0.4); }
+    .vibe-status { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.12em; color: rgba(204,232,248,0.65); min-height: 16px; }
 
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(12, 20, 32, 0.9); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 24px; z-index: 100; cursor: zoom-out; }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(5, 12, 22, 0.92); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 24px; z-index: 100; cursor: zoom-out; }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+    .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
 
-    @media (max-width: 960px) {
-      .nav-links { display: none; }
-      .hero { padding: 44px 0 40px; }
-      .hero-grid, .split, .split.rev { grid-template-columns: 1fr; gap: 36px; }
-      .split.rev .stacks-wrap, .split.rev .vector-stage { order: -1; }
-      .crystal-medallion { width: 254px; height: 254px; }
-      .filigree-svg { width: 182px; height: 182px; }
-      .wide-price-grid { grid-template-columns: 1fr; }
-      .card-stack { width: 150px; height: 274px; }
-      .doorhanger-item { padding-top: 90px; }
-      .leaflet-card { width: 150px; height: 218px; }
-      .leaflet-card[data-pos="0"] { transform: translate3d(-80px, 10px, 0) rotate(-6.5deg) scale(0.88); }
-      .leaflet-card[data-pos="2"] { transform: translate3d(80px, 10px, 0) rotate(6.5deg) scale(0.88); }
-      .compare-box { height: 286px; }
-      .misc-board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px; min-height: auto; overflow: visible; }
-      .misc-item { position: relative; left: auto !important; top: auto !important; width: 100%; transform: none !important; cursor: pointer; }
-      .frost-whisper { left: 12px; bottom: 12px; font-size: 10px; padding: 5px 11px; }
+    @media (max-width: 920px) {
+      .floating-nav { gap: 12px; padding: 8px 16px; max-width: 94vw; }
+      .floating-nav .hide-sm { display: none; }
+      .drifts-grid { grid-template-columns: 1fr; gap: 28px; }
+      .snow-card-wrap:nth-child(2), .snow-card-wrap:nth-child(5) { transform: none; }
+      .booklet-showcase, .vector-on-ice { grid-template-columns: 1fr; gap: 28px; }
+      .ice-rink { height: 420px; }
+      .ice-card { width: 146px; }
+      .ice-thumb { height: 92px; }
+      .calc-card { padding: 22px 18px; }
     }
   </style>
 </head>
-<body data-mode="frost">
+<body>
 
-  <canvas id="crystalCanvas"></canvas>
+  <canvas id="snowBack"></canvas>
+  <canvas id="snowFront"></canvas>
 
-  <button type="button" class="frost-whisper" id="bloomHintBtn">❄ двойной клик — узор инея</button>
+  <nav class="floating-nav">
+    <a href="#forest" class="nav-brand">Твой Ник</a>
+    <a href="#snowfield" class="hide-sm">В снегу</a>
+    <a href="#trail" class="hide-sm">Поток</a>
+    <a href="#lake">На льду</a>
+    <a href="#shore">Прайс</a>
+    <span class="weather-pill" id="weatherState">❄ Тихий лес</span>
+  </nav>
 
-  <div class="page-layer">
-    <!-- === НАВИГАЦИЯ === -->
-    <nav class="topbar">
-      <div class="topbar-inner">
-        <a href="#hero" class="brand"><span class="brand-star">❄</span> Твой Ник</a>
+  <!-- ============================================================
+       1. ШАПКА: ЗИМНИЙ ЛЕС
+  ============================================================ -->
+  <header class="forest-hero" id="forest">
+    <div class="moon-glow" aria-hidden="true"></div>
 
-        <div class="nav-links">
-          <a href="#vizitki">Визитки</a>
-          <a href="#flyers">Флаеры</a>
-          <a href="#booklets">Буклеты</a>
-          <a href="#vector">Вектор</a>
-          <a href="#misc">Архив</a>
+    <!-- Дальние заснеженные горы -->
+    <div class="forest-layer layer-mountains" data-parallax="0.12" aria-hidden="true">
+      <svg viewBox="0 0 1440 280" preserveAspectRatio="none">
+        <path d="M0 280 L0 190 L180 96 L340 175 L560 56 L770 165 L980 78 L1210 170 L1440 90 L1440 280 Z" fill="#1d3c57"/>
+        <path d="M560 56 L515 112 L548 102 L568 122 L608 100 Z" fill="#dbeeff" opacity="0.5"/>
+        <path d="M980 78 L945 122 L972 115 L995 130 L1022 116 Z" fill="#dbeeff" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Дальний ряд елей в дымке -->
+    <div class="forest-layer layer-pines-far" data-parallax="0.22" aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <path fill="#152f47" d="M0 240 V170 L32 95 L64 170 L88 110 L118 178 L156 80 L192 175 L230 120 L268 182 L310 92 L352 178 L398 128 L438 184 L488 86 L530 180 L580 132 L620 188 L675 112 L720 186 L776 96 L822 184 L872 126 L915 186 L968 82 L1012 180 L1056 122 L1100 182 L1150 90 L1196 178 L1244 114 L1288 180 L1338 78 L1382 172 L1414 118 L1440 170 V240 Z"/>
+      </svg>
+    </div>
+
+    <!-- Текст в шапке -->
+    <div class="hero-content" id="heroContent">
+      <div class="hero-tag">Графический дизайн • Беларусь</div>
+      <h1>Тишина леса,<br><em>чистота</em> линий</h1>
+      <p class="hero-sub">
+        Полиграфия и отрисовка в вектор — макеты, которые не боятся ни метели, ни типографии. Прокрути вниз и пройди сквозь вьюгу к работам.
+      </p>
+      <a href="#blizzardZone" class="btn-light">Войти в метель ↓</a>
+    </div>
+
+    <!-- Средний ряд елей -->
+    <div class="forest-layer layer-pines-mid" data-parallax="0.34" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path fill="#0c1e30" d="M0 260 V160 L44 62 L86 158 L112 96 L154 188 L206 52 L258 184 L298 118 L344 198 L402 88 L452 204 L518 136 L568 214 L646 150 L702 222 L774 148 L832 214 L898 92 L954 198 L1012 124 L1068 194 L1126 56 L1180 186 L1234 106 L1284 188 L1346 48 L1404 176 L1440 120 V260 Z"/>
+      </svg>
+    </div>
+
+    <!-- Передний тёмный силуэт леса -->
+    <div class="forest-layer layer-pines-near" data-parallax="0.46" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path fill="#07121e" d="M0 220 V110 L56 18 L112 138 L152 68 L216 178 L272 96 L336 196 Q520 176 720 198 T1120 186 L1188 78 L1250 174 L1312 42 L1378 156 L1440 72 V220 Z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       2. КОРОТКАЯ МЕТЕЛЬ (СКРОЛЛ УСИЛИВАЕТ ВЕТЕР И СНЕГ)
+  ============================================================ -->
+  <section class="blizzard-zone" id="blizzardZone">
+    <div class="wind-veil" aria-hidden="true"></div>
+    <div class="blizzard-text">
+      <div class="blizzard-kicker">Порыв ветра • -14°C</div>
+      <h2>Сквозь короткую метель —<br>на белые поля макетов</h2>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. МАКЕТЫ В СНЕГУ (СУГРОБЫ)
+  ============================================================ -->
+  <section class="snowfield-zone" id="snowfield">
+    <div class="container">
+      <div class="zone-header">
+        <div class="zone-eyebrow">01 — Макеты в снегу</div>
+        <h2>Визитки, флаеры <em>&amp;</em> дорхенгеры</h2>
+        <p>Работы утоплены в мягких сугробах — проведи курсором, чтобы стряхнуть с них снег, и кликни, чтобы рассмотреть крупно.</p>
+      </div>
+
+      <div class="drifts-grid">
+        <!-- Визитка 1 -->
+        <div class="snow-card-wrap" onclick="shakeAndOpen(this)">
+          <div class="snow-cap"></div>
+          <div class="snow-card ratio-biz">
+            <div class="card-ph"><div class="card-ph-top"><span>Визитка 4+4</span><span>90×50</span></div><div class="card-ph-name">Визитка I</div></div>
+            <img src="vizitka1.jpg" alt="Визитка 1" onerror="this.remove()">
+          </div>
+          <div class="snow-pillow"></div>
+          <div class="card-caption"><b>Визитка</b> • CMYK + вылеты</div>
         </div>
 
-        <button type="button" class="mode-btn" id="modeToggleBtn">☾ Сумерки</button>
-      </div>
-    </nav>
+        <!-- Еврофлаер 1 -->
+        <div class="snow-card-wrap" onclick="shakeAndOpen(this)">
+          <div class="snow-cap"></div>
+          <div class="snow-card ratio-tall">
+            <div class="card-ph"><div class="card-ph-top"><span>Еврофлаер</span><span>99×210</span></div><div class="card-ph-name">Еврофлаер I</div></div>
+            <img src="flyer1.jpg" alt="Еврофлаер 1" onerror="this.remove()">
+          </div>
+          <div class="snow-pillow"></div>
+          <div class="card-caption"><b>Еврофлаер</b> • двусторонний</div>
+        </div>
 
-    <!-- === ГЛАВНЫЙ ЭКРАН === -->
-    <header class="hero" id="hero">
-      <div class="container">
-        <div class="hero-grid">
+        <!-- Дорхенгер 1 с вырубкой -->
+        <div class="snow-card-wrap" onclick="shakeAndOpen(this)">
+          <div class="snow-cap"></div>
+          <div class="snow-card ratio-tall doorhanger-cut">
+            <div class="card-ph"><div class="card-ph-top"><span>Вырубка</span><span>4+4</span></div><div class="card-ph-name">Дорхенгер I</div></div>
+            <img src="doorhanger1.jpg" alt="Дорхенгер 1" onerror="this.remove()">
+          </div>
+          <div class="snow-pillow"></div>
+          <div class="card-caption"><b>Дорхенгер</b> • штамп под ручку</div>
+        </div>
+
+        <!-- Визитка 2 -->
+        <div class="snow-card-wrap" onclick="shakeAndOpen(this)">
+          <div class="snow-cap"></div>
+          <div class="snow-card ratio-biz">
+            <div class="card-ph"><div class="card-ph-top"><span>Визитка 4+0</span><span>90×50</span></div><div class="card-ph-name">Визитка II</div></div>
+            <img src="vizitka2.jpg" alt="Визитка 2" onerror="this.remove()">
+          </div>
+          <div class="snow-pillow"></div>
+          <div class="card-caption"><b>Визитка</b> • минимализм</div>
+        </div>
+
+        <!-- Еврофлаер 2 -->
+        <div class="snow-card-wrap" onclick="shakeAndOpen(this)">
+          <div class="snow-cap"></div>
+          <div class="snow-card ratio-tall">
+            <div class="card-ph"><div class="card-ph-top"><span>Еврофлаер</span><span>99×210</span></div><div class="card-ph-name">Еврофлаер II</div></div>
+            <img src="flyer2.jpg" alt="Еврофлаер 2" onerror="this.remove()">
+          </div>
+          <div class="snow-pillow"></div>
+          <div class="card-caption"><b>Еврофлаер</b> • акция</div>
+        </div>
+
+        <!-- Визитка 3 -->
+        <div class="snow-card-wrap" onclick="shakeAndOpen(this)">
+          <div class="snow-cap"></div>
+          <div class="snow-card ratio-biz">
+            <div class="card-ph"><div class="card-ph-top"><span>Визитка 4+4</span><span>90×50</span></div><div class="card-ph-name">Визитка III</div></div>
+            <img src="vizitka3.jpg" alt="Визитка 3" onerror="this.remove()">
+          </div>
+          <div class="snow-pillow"></div>
+          <div class="card-caption"><b>Визитка</b> • тиснение</div>
+        </div>
+      </div>
+
+      <div class="drift-price-strip">
+        <div class="price-pill">Визитки <span>от 35 BYN</span></div>
+        <div class="price-pill">Еврофлаеры <span>от 55 BYN</span></div>
+        <div class="price-pill">Дорхенгеры <span>от 70 BYN</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. ДВИЖУЩИЕСЯ МАКЕТЫ ПРИ СКРОЛЛЕ + 3D-БУКЛЕТ
+  ============================================================ -->
+  <section class="drift-motion-zone" id="trail">
+    <div class="container">
+      <div class="zone-header" style="margin-bottom:34px;">
+        <div class="zone-eyebrow">02 — В движении со снегом</div>
+        <h2>Листовки <em>&amp;</em> евробуклеты</h2>
+        <p>Полосы работ мягко плывут навстречу друг другу при прокрутке. Кликни на любой макет или раскрой буклет в 3 сложения ниже.</p>
+      </div>
+    </div>
+
+    <!-- Лента 1 (плывёт влево при скролле) -->
+    <div class="scroll-track-wrap">
+      <div class="scroll-track" id="trackLeft">
+        <div class="glide-card tall" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Листовка</span><span>A5</span></div><div class="card-ph-name">Листовка I</div></div><img src="listovka1.jpg" alt="Листовка 1" onerror="this.remove()"></div>
+        <div class="glide-card" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Визитка</span><span>90×50</span></div><div class="card-ph-name">Визитка IV</div></div><img src="vizitka4.jpg" alt="Визитка 4" onerror="this.remove()"></div>
+        <div class="glide-card tall" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Листовка</span><span>A4</span></div><div class="card-ph-name">Листовка II</div></div><img src="listovka2.jpg" alt="Листовка 2" onerror="this.remove()"></div>
+        <div class="glide-card tall" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Еврофлаер</span><span>99×210</span></div><div class="card-ph-name">Флаер III</div></div><img src="flyer3.jpg" alt="Флаер 3" onerror="this.remove()"></div>
+        <div class="glide-card tall" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Листовка</span><span>A5</span></div><div class="card-ph-name">Листовка III</div></div><img src="listovka3.jpg" alt="Листовка 3" onerror="this.remove()"></div>
+        <div class="glide-card" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Визитка</span><span>90×50</span></div><div class="card-ph-name">Визитка V</div></div><img src="vizitka5.jpg" alt="Визитка 5" onerror="this.remove()"></div>
+        <div class="glide-card tall" onclick="openCardImg(this)"><div class="card-ph"><div class="card-ph-top"><span>Дорхенгер</span><span>Вырубка</span></div><div class="card-ph-name">Дорхенгер II</div></div><img src="doorhanger2.jpg" alt="Дорхенгер 2" onerror="this.remove()"></div>
+      </div>
+    </div>
+
+    <!-- 3D Евробуклет на 3 сложения -->
+    <div class="booklet-showcase">
+      <div class="trifold-scene folded" id="trifoldScene" title="Нажми, чтобы развернуть или сложить буклет">
+        <div class="trifold-wrap" id="trifoldWrap">
+          <div class="tri-panel p-left"><div class="tri-ph card-ph-top"><span>97 мм</span><span>I</span></div><div class="tri-ph card-ph-name">Клапан</div></div>
+          <div class="tri-panel p-mid"><div class="tri-ph card-ph-top"><span>100 мм</span><span>II</span></div><div class="tri-ph card-ph-name">Центр</div></div>
+          <div class="tri-panel p-right"><div class="tri-ph card-ph-top"><span>100 мм</span><span>III</span></div><div class="tri-ph card-ph-name">Обложка</div></div>
+        </div>
+      </div>
+
+      <div class="booklet-copy">
+        <h3>Евробуклет в 3 сложения</h3>
+        <p>Точный расчёт полос под фальцовку (97–100–100 мм) и разметка биговки — сгиб никогда не заденет текст. Листовки А5/А4 — от 55 BYN, евробуклет — от 120 BYN.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="mini-pill-btn" id="foldBtn" onclick="toggleFold()">Развернуть</button>
+          <button type="button" class="mini-pill-btn" onclick="cycleBooklet()">Другой буклет ↻</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. ЗАМЁРЗШЕЕ ОЗЕРО: МАКЕТЫ НА ЛЬДУ + ОТРИСОВКА В ВЕКТОР
+  ============================================================ -->
+  <section class="lake-zone" id="lake">
+    <div class="container">
+      <div class="zone-header">
+        <div class="zone-eyebrow">03 — Замёрзшее озеро</div>
+        <h2>Макеты <em>на льду</em></h2>
+        <p>Календарики, открытки, сертификаты, стикерпаки и прочие штучные работы лежат прямо на зеркальном льду. Схвати и толкни любую карточку — она заскользит по озеру, а клик по льду оставит тонкую трещину.</p>
+      </div>
+
+      <div class="ice-rink" id="iceRink">
+        <canvas id="iceCanvas"></canvas>
+
+        <div class="ice-card"><div class="ice-thumb"><span class="ice-ph">70×100</span><img src="misc1.jpg" alt="Календарик" onerror="this.remove()"></div><div class="ice-meta"><div class="ice-cat">Календарик</div><div class="ice-title">Карманный 2027</div></div></div>
+        <div class="ice-card"><div class="ice-thumb"><span class="ice-ph">Открытка</span><img src="misc2.jpg" alt="Открытка" onerror="this.remove()"></div><div class="ice-meta"><div class="ice-cat">Праздник</div><div class="ice-title">Открытка 4+4</div></div></div>
+        <div class="ice-card"><div class="ice-thumb"><span class="ice-ph">Сертификат</span><img src="misc3.jpg" alt="Сертификат" onerror="this.remove()"></div><div class="ice-meta"><div class="ice-cat">Подарок</div><div class="ice-title">Сертификат</div></div></div>
+        <div class="ice-card"><div class="ice-thumb"><span class="ice-ph">Домик</span><img src="misc4.jpg" alt="Календарь-домик" onerror="this.remove()"></div><div class="ice-meta"><div class="ice-cat">Настольный</div><div class="ice-title">Календарь-домик</div></div></div>
+        <div class="ice-card"><div class="ice-thumb"><span class="ice-ph">Стикерпак</span><img src="misc5.jpg" alt="Стикерпак" onerror="this.remove()"></div><div class="ice-meta"><div class="ice-cat">Контур реза</div><div class="ice-title">Стикерпак</div></div></div>
+        <div class="ice-card"><div class="ice-thumb"><span class="ice-ph">Приглашение</span><img src="misc6.jpg" alt="Приглашение" onerror="this.remove()"></div><div class="ice-meta"><div class="ice-cat">Событие</div><div class="ice-title">Приглашение</div></div></div>
+      </div>
+
+      <div class="ice-controls">
+        <span class="ice-hint">Потяните и резко отпустите карточку, чтобы она скользила по льду • клик по льду — трещина</span>
+        <button type="button" class="mini-pill-btn" onclick="kickIceCards()">❄ Разогнать по льду</button>
+      </div>
+
+      <!-- Ледяная линза: Отрисовка в вектор -->
+      <div class="vector-on-ice">
+        <div>
+          <div class="zone-eyebrow">04 — Прозрачность льда</div>
+          <h2 class="serif" style="font-size:clamp(32px,4vw,46px); font-weight:500; line-height:1.08; margin-bottom:14px;">Отрисовка <em style="color:var(--ice-glow)">в вектор</em></h2>
+          <p style="font-size:14px; color:rgba(204,232,248,0.78); font-weight:300; margin-bottom:20px;">
+            Перевожу размытые картинки, старые логотипы и сканы в кристально чёткий вектор вручную — без мусора от автотрассировки. Отдаю CDR, AI, EPS, SVG, PDF под печать, плоттер и лазерную резку. От 25 BYN.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="mini-pill-btn active" onclick="setVectorExample(0, this)">Кристалл</button>
+            <button type="button" class="mini-pill-btn" onclick="setVectorExample(1, this)">Монограмма</button>
+            <button type="button" class="mini-pill-btn" onclick="setVectorExample(2, this)">Печать</button>
+            <button type="button" class="mini-pill-btn active" id="toggleNodesBtn" onclick="toggleVecNodes(this)">Узлы</button>
+            <button type="button" class="mini-pill-btn" id="toggleWireBtn" onclick="toggleWireframe(this)">Каркас</button>
+          </div>
+        </div>
+
+        <div class="compare-box" id="compareBox">
+          <span class="compare-badge badge-before">Растр • JPG</span>
+          <span class="compare-badge badge-after">Вектор • CDR</span>
+          <div class="compare-layer compare-after"><img class="compare-photo" id="vecImgAfter" alt="Вектор"><div class="compare-svg" id="vecSvgAfter"></div></div>
+          <div class="compare-layer compare-before"><img class="compare-photo" id="vecImgBefore" alt="Растр"><div class="compare-svg" id="vecSvgBefore"></div></div>
+          <div class="compare-line"><div class="compare-knob">↔</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. ТЁПЛЫЙ БЕРЕГ: ПРАЙС В BYN + КОНТАКТЫ
+  ============================================================ -->
+  <footer class="shore-zone" id="shore">
+    <div class="container">
+      <div class="zone-header" style="margin-bottom:30px;">
+        <div class="zone-eyebrow" style="color:var(--lantern)">05 — Прайс и заказ (Беларусь)</div>
+        <h2>Стоимость <em>дизайна</em></h2>
+        <p style="color:rgba(204,232,248,0.72);">Цены указаны за разработку макета и допечатную подготовку (CMYK, 300 DPI, вылеты, кривые) без стоимости печати.</p>
+      </div>
+
+      <div class="tariff-tabs" id="tariffTabs">
+        <button type="button" class="mini-pill-btn active" data-cat="vizitki">Визитки</button>
+        <button type="button" class="mini-pill-btn" data-cat="flyers">Флаеры / Дорхенгеры</button>
+        <button type="button" class="mini-pill-btn" data-cat="booklets">Листовки / Буклеты</button>
+        <button type="button" class="mini-pill-btn" data-cat="vector">Отрисовка в вектор</button>
+        <button type="button" class="mini-pill-btn" data-cat="misc">Прочее разное</button>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-list" id="calcList"></div>
+        <div class="calc-footer">
           <div>
-            <div class="hero-eyebrow">Зима 2026 • Полиграфия и вектор</div>
-            <h1>Изящный дизайн с <em>кристальной</em> точностью</h1>
-            <p class="hero-lead">
-              Создаю полиграфию и отрисовываю графику в вектор: <strong>выверенная композиция, чистый CMYK, 300 DPI и аккуратная допечатная подготовка</strong> для любой типографии.
-            </p>
-            <div class="hero-actions">
-              <a href="#vizitki" class="btn">Смотреть работы</a>
-              <a href="https://t.me/ТВОЙ_НИК" target="_blank" class="btn btn-ghost">Написать в Telegram</a>
-            </div>
+            <div class="mono" style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(204,232,248,0.6);">Ориентировочно</div>
+            <div class="calc-total" id="calcTotal">от 50 <span>BYN</span></div>
           </div>
-
-          <!-- Ажурный интерактивный кристалл -->
-          <div class="medallion-col">
-            <div class="crystal-medallion" id="crystalMedallion" title="Коснитесь кристалла">
-              <svg class="filigree-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Снежный кристалл">
-                <!-- Внешний тонкий круг и ромбы -->
-                <circle cx="120" cy="120" r="98" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.55"/>
-                <circle cx="120" cy="120" r="64" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>
-                <!-- 6 филигранных лучей снежинки -->
-                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <g id="ray">
-                    <line x1="120" y1="120" x2="120" y2="20" stroke-width="1.35"/>
-                    <path d="M120 34 L110 46 M120 34 L130 46" stroke-width="1.15"/>
-                    <path d="M120 56 L105 71 M120 56 L135 71" stroke-width="1.05"/>
-                    <path d="M120 78 L111 87 M120 78 L129 87" stroke-width="0.95"/>
-                    <polygon points="120,16 124,23 120,30 116,23" fill="currentColor" fill-opacity="0.18" stroke-width="1"/>
-                    <circle cx="105" cy="71" r="1.8" fill="currentColor"/>
-                    <circle cx="135" cy="71" r="1.8" fill="currentColor"/>
-                  </g>
-                  <use href="#ray" transform="rotate(60 120 120)"/>
-                  <use href="#ray" transform="rotate(120 120 120)"/>
-                  <use href="#ray" transform="rotate(180 120 120)"/>
-                  <use href="#ray" transform="rotate(240 120 120)"/>
-                  <use href="#ray" transform="rotate(300 120 120)"/>
-                </g>
-                <!-- Центральная звезда-кристалл -->
-                <polygon points="120,96 141,108 141,132 120,144 99,132 99,108" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.2"/>
-                <polygon points="120,107 131,113.5 131,126.5 120,133 109,126.5 109,113.5" stroke="currentColor" stroke-width="0.9"/>
-                <circle cx="120" cy="120" r="3.2" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="medallion-caption" id="medallionCaption">Коснитесь кристалла — и проявится узор</div>
-          </div>
+          <a class="btn-light" id="calcOrderBtn" href="https://t.me/ТВОЙ_НИК" target="_blank">Обсудить в Telegram →</a>
         </div>
       </div>
-    </header>
 
-    <div class="grace-divider" aria-hidden="true">❄</div>
-
-    <!-- === 01. ВИЗИТКИ === -->
-    <section class="reveal" id="vizitki">
-      <div class="container">
-        <div class="split">
-          <div>
-            <div class="bc-stage" id="bcStage">
-              <div class="bc-card"><div class="ph-top"><span>90×50 ММ</span><span>01</span></div><div class="ph-title">Визитка I</div><img src="vizitka1.jpg" alt="Визитка 1" onerror="this.remove()"></div>
-              <div class="bc-card"><div class="ph-top"><span>90×50 ММ</span><span>02</span></div><div class="ph-title">Визитка II</div><img src="vizitka2.jpg" alt="Визитка 2" onerror="this.remove()"></div>
-              <div class="bc-card"><div class="ph-top"><span>90×50 ММ</span><span>03</span></div><div class="ph-title">Визитка III</div><img src="vizitka3.jpg" alt="Визитка 3" onerror="this.remove()"></div>
-              <div class="bc-card"><div class="ph-top"><span>90×50 ММ</span><span>04</span></div><div class="ph-title">Визитка IV</div><img src="vizitka4.jpg" alt="Визитка 4" onerror="this.remove()"></div>
-              <div class="bc-card"><div class="ph-top"><span>90×50 ММ</span><span>05</span></div><div class="ph-title">Визитка V</div><img src="vizitka5.jpg" alt="Визитка 5" onerror="this.remove()"></div>
-            </div>
-            <div class="stage-controls">
-              <button type="button" class="circle-btn" onclick="stepCards(-1)" aria-label="Назад">←</button>
-              <span class="stage-hint">потяните колоду • клик откроет крупно</span>
-              <button type="button" class="circle-btn" onclick="stepCards(1)" aria-label="Вперёд">→</button>
-            </div>
-          </div>
-
-          <div class="price-scope">
-            <div class="sec-num">01 — Малая полиграфия</div>
-            <h2>Визитки</h2>
-            <p class="sec-desc">Тонкое чувство пропорций, чистая типографика и точный профиль под печать. Отдаю макеты в CMYK, 300 DPI, с вылетами и шрифтами в кривых.</p>
-            <span class="prepress-note">Только дизайн и допечатная подготовка • BYN</span>
-
-            <div class="price-list">
-              <div class="price-item" data-name="Односторонняя визитка (4+0)" data-price="35">
-                <div><div class="price-name">Односторонняя (4+0)</div><div class="price-note">2 концепции, 2 круга правок, макет под печать</div></div>
-                <div class="price-val">от 35<span>BYN</span></div>
-              </div>
-              <div class="price-item selected" data-name="Двусторонняя визитка (4+4)" data-price="50">
-                <div><div class="price-name">Двусторонняя (4+4)</div><div class="price-note">Дизайн обеих сторон + допечатная подготовка</div></div>
-                <div class="price-val">от 50<span>BYN</span></div>
-              </div>
-              <div class="price-item" data-name="Адаптация визитки на сотрудника" data-price="10">
-                <div><div class="price-name">Адаптация на сотрудника</div><div class="price-note">Замена имени и контактов в готовом макете</div></div>
-                <div class="price-val">от 10<span>BYN</span></div>
-              </div>
-            </div>
-
-            <div class="addons-row">
-              <button type="button" class="addon-chip" data-name="срочно за 24ч" data-price="20">+ Срочно 24ч (+20 BYN)</button>
-              <button type="button" class="addon-chip" data-name="слой под тиснение/фольгу" data-price="15">+ Тиснение / фольга (+15 BYN)</button>
-            </div>
-
-            <div class="order-bar">
-              <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 50 <span>BYN</span></div></div>
-              <a class="btn order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать макет</a>
-            </div>
-          </div>
+      <div class="shore-contacts">
+        <div class="shore-links">
+          <a class="btn-light" href="https://t.me/ТВОЙ_НИК" target="_blank">Telegram</a>
+          <a class="btn-light" href="mailto:твой@email.com">Email</a>
+          <a class="btn-light" href="https://behance.net/ТВОЙ_НИК" target="_blank">Behance</a>
         </div>
-      </div>
-    </section>
-
-    <div class="grace-divider" aria-hidden="true">❄</div>
-
-    <!-- === 02. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ === -->
-    <section class="reveal" id="flyers">
-      <div class="container">
-        <div class="split rev">
-          <div class="price-scope">
-            <div class="sec-num">02 — Раздаточные форматы</div>
-            <h2>Еврофлаеры <em>&amp;</em> дорхенгеры</h2>
-            <p class="sec-desc">Лёгкая подача, ясная иерархия текста и аккуратный векторный штамп вырубки под дверную ручку — макеты сразу готовы к запуску в тираж.</p>
-            <span class="prepress-note">Только дизайн и допечатная подготовка • BYN</span>
-
-            <div class="price-list">
-              <div class="price-item" data-name="Еврофлаер 1 сторона (99×210)" data-price="55">
-                <div><div class="price-name">Еврофлаер (4+0)</div><div class="price-note">Формат 99×210 мм, 1 сторона, вылеты под обрез</div></div>
-                <div class="price-val">от 55<span>BYN</span></div>
-              </div>
-              <div class="price-item selected" data-name="Еврофлаер 2 стороны (99×210)" data-price="75">
-                <div><div class="price-name">Еврофлаер (4+4)</div><div class="price-note">Двусторонний дизайн + подготовка к типографии</div></div>
-                <div class="price-val">от 75<span>BYN</span></div>
-              </div>
-              <div class="price-item" data-name="Дорхенгер (2 стороны + контур вырубки)" data-price="70">
-                <div><div class="price-name">Дорхенгер (4+4)</div><div class="price-note">Дизайн обеих сторон + точный контур вырубки</div></div>
-                <div class="price-val">от 70<span>BYN</span></div>
-              </div>
-            </div>
-
-            <div class="order-bar">
-              <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 75 <span>BYN</span></div></div>
-              <a class="btn order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать макет</a>
-            </div>
-          </div>
-
-          <div class="stacks-wrap">
-            <div class="stacks-scene">
-              <div class="stack-col">
-                <div class="card-stack" title="Нажмите, чтобы перелистнуть">
-                  <div class="stack-item" data-pos="0"><div class="ph-top"><span>99×210</span><span>I</span></div><div class="ph-title">Еврофлаер I</div><img src="flyer1.jpg" alt="Еврофлаер 1" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"><button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)">⤢</button></div>
-                  <div class="stack-item" data-pos="1"><div class="ph-top"><span>99×210</span><span>II</span></div><div class="ph-title">Еврофлаер II</div><img src="flyer2.jpg" alt="Еврофлаер 2" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"><button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)">⤢</button></div>
-                  <div class="stack-item" data-pos="2"><div class="ph-top"><span>99×210</span><span>III</span></div><div class="ph-title">Еврофлаер III</div><img src="flyer3.jpg" alt="Еврофлаер 3" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"><button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)">⤢</button></div>
-                </div>
-                <div class="stack-label">Еврофлаеры • клик листает</div>
-              </div>
-
-              <div class="stack-col">
-                <div class="card-stack" title="Нажмите, чтобы перелистнуть">
-                  <div class="stack-item doorhanger-item" data-pos="0">
-                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M14 1 H86 Q99 1 99 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L99 46 V206 Q99 219 86 219 H14 Q1 219 1 206 V14 Q1 1 14 1 Z" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/></svg>
-                    <div class="ph-top"><span>Вырубка</span><span>I</span></div><div class="ph-title">Дорхенгер I</div>
-                    <img src="doorhanger1.jpg" alt="Дорхенгер 1" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
-                    <button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)">⤢</button>
-                  </div>
-                  <div class="stack-item doorhanger-item" data-pos="1">
-                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M14 1 H86 Q99 1 99 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L99 46 V206 Q99 219 86 219 H14 Q1 219 1 206 V14 Q1 1 14 1 Z" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/></svg>
-                    <div class="ph-top"><span>Вырубка</span><span>II</span></div><div class="ph-title">Дорхенгер II</div>
-                    <img src="doorhanger2.jpg" alt="Дорхенгер 2" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
-                    <button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)">⤢</button>
-                  </div>
-                  <div class="stack-item doorhanger-item" data-pos="2">
-                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M14 1 H86 Q99 1 99 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L99 46 V206 Q99 219 86 219 H14 Q1 219 1 206 V14 Q1 1 14 1 Z" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2"/></svg>
-                    <div class="ph-top"><span>Вырубка</span><span>III</span></div><div class="ph-title">Дорхенгер III</div>
-                    <img src="doorhanger3.jpg" alt="Дорхенгер 3" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
-                    <button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)">⤢</button>
-                  </div>
-                </div>
-                <div class="stack-label">Дорхенгеры • клик листает</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="grace-divider" aria-hidden="true">❄</div>
-
-    <!-- === 03. ЛИСТОВКИ И ЕВРОБУКЛЕТЫ === -->
-    <section class="reveal" id="booklets">
-      <div class="container">
-        <div class="split">
-          <div class="booklet-stage">
-            <div class="trifold-scene folded" id="trifoldScene" title="Нажмите, чтобы развернуть или сложить">
-              <div class="trifold-wrap" id="trifoldWrap">
-                <div class="tri-panel p-left"><div class="tri-ph"><span class="tri-num">97 ММ</span><div class="tri-heading">Клапан</div></div><div class="tri-ph tri-lines"><span style="width:85%"></span><span style="width:65%"></span><span style="width:74%"></span></div></div>
-                <div class="tri-panel p-mid"><div class="tri-ph"><span class="tri-num">100 ММ</span><div class="tri-heading">Центр</div></div><div class="tri-ph tri-lines"><span style="width:90%"></span><span style="width:75%"></span><span style="width:60%"></span></div></div>
-                <div class="tri-panel p-right"><div class="tri-ph"><span class="tri-num">100 ММ</span><div class="tri-heading">Обложка</div></div><div class="tri-ph tri-lines"><span style="width:70%"></span><span style="width:88%"></span><span style="width:50%"></span></div></div>
-              </div>
-            </div>
-
-            <div class="leaflets-deck" id="leafletsDeck">
-              <div class="leaflet-card" data-pos="0"><div class="ph-top"><span>A5</span><span>I</span></div><div class="ph-title">Листовка I</div><img src="listovka1.jpg" alt="Листовка 1" onerror="this.remove()"></div>
-              <div class="leaflet-card" data-pos="1"><div class="ph-top"><span>A4</span><span>II</span></div><div class="ph-title">Листовка II</div><img src="listovka2.jpg" alt="Листовка 2" onerror="this.remove()"></div>
-              <div class="leaflet-card" data-pos="2"><div class="ph-top"><span>A5</span><span>III</span></div><div class="ph-title">Листовка III</div><img src="listovka3.jpg" alt="Листовка 3" onerror="this.remove()"></div>
-            </div>
-
-            <div class="stage-controls">
-              <button type="button" class="mini-btn active" id="tabBooklet" onclick="switchPrintView('booklet')">Буклет (3 сложения)</button>
-              <button type="button" class="mini-btn" id="tabLeaflet" onclick="switchPrintView('leaflet')">Листовки А5/А4</button>
-              <button type="button" class="mini-btn" id="foldToggleBtn" onclick="toggleFold()">Развернуть</button>
-              <button type="button" class="circle-btn" id="nextBookletBtn" onclick="cycleBooklet()" title="Следующий буклет">↻</button>
-            </div>
-          </div>
-
-          <div class="price-scope">
-            <div class="sec-num">03 — Многополосная вёрстка</div>
-            <h2>Листовки <em>&amp;</em> буклеты</h2>
-            <p class="sec-desc">Воздушная вёрстка текстов, прайсов и фотографий. Для евробуклетов в 3 сложения точно рассчитываю полосы под фальцовку (97–100–100 мм).</p>
-            <span class="prepress-note">Только дизайн и допечатная подготовка • BYN</span>
-
-            <div class="price-list">
-              <div class="price-item" data-name="Листовка А6 / А5" data-price="55">
-                <div><div class="price-name">Листовка А6 / А5</div><div class="price-note">1 сторона от 55 BYN, 2 стороны от 75 BYN</div></div>
-                <div class="price-val">от 55<span>BYN</span></div>
-              </div>
-              <div class="price-item" data-name="Листовка А4" data-price="75">
-                <div><div class="price-name">Листовка А4</div><div class="price-note">Рекламный лист, афиша или прайс (4+0 / 4+4)</div></div>
-                <div class="price-val">от 75<span>BYN</span></div>
-              </div>
-              <div class="price-item selected" data-name="Евробуклет А4 в 3 сложения (2 фальца, 6 полос)" data-price="120">
-                <div><div class="price-name">Евробуклет (3 сложения)</div><div class="price-note">А4, 2 фальца, 6 полос + разметка под биговку</div></div>
-                <div class="price-val">от 120<span>BYN</span></div>
-              </div>
-            </div>
-
-            <div class="order-bar">
-              <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 120 <span>BYN</span></div></div>
-              <a class="btn order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать макет</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="grace-divider" aria-hidden="true">❄</div>
-
-    <!-- === 04. ОТРИСОВКА В ВЕКТОР === -->
-    <section class="reveal" id="vector">
-      <div class="container">
-        <div class="split rev">
-          <div class="price-scope">
-            <div class="sec-num">04 — Ювелирные линии</div>
-            <h2>Отрисовка <em>в вектор</em></h2>
-            <p class="sec-desc">Бережно перевожу размытые изображения, старые логотипы, сканы и наброски в чистый масштабируемый вектор вручную — с минимальным числом узлов и плавными кривыми.</p>
-            <span class="prepress-note">CDR • AI • EPS • SVG • PDF под печать, плоттер и лазер</span>
-
-            <div class="price-list">
-              <div class="price-item" data-name="Векторизация простая" data-price="25">
-                <div><div class="price-name">Простая отрисовка</div><div class="price-note">Геометрический логотип, иконка, надпись или контур</div></div>
-                <div class="price-val">от 25<span>BYN</span></div>
-              </div>
-              <div class="price-item selected" data-name="Векторизация средней сложности" data-price="45">
-                <div><div class="price-name">Средняя сложность</div><div class="price-note">Лого с деталями, печать, штамп, эмблема или схема</div></div>
-                <div class="price-val">от 45<span>BYN</span></div>
-              </div>
-              <div class="price-item" data-name="Векторизация сложная (иллюстрация / герб)" data-price="80">
-                <div><div class="price-name">Сложная иллюстрация</div><div class="price-note">Много деталей, орнамент, герб, отрисовка с фото</div></div>
-                <div class="price-val">от 80<span>BYN</span></div>
-              </div>
-            </div>
-
-            <div class="addons-row">
-              <button type="button" class="addon-chip" data-name="контур под плоттер/лазер" data-price="15">+ Контур плоттер/лазер (+15 BYN)</button>
-              <button type="button" class="addon-chip" data-name="срочно за 24ч" data-price="20">+ Срочно 24ч (+20 BYN)</button>
-            </div>
-
-            <div class="order-bar">
-              <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 45 <span>BYN</span></div></div>
-              <a class="btn order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Отправить файл</a>
-            </div>
-          </div>
-
-          <div class="vector-stage">
-            <div class="compare-box" id="compareBox">
-              <span class="compare-badge badge-before">Растр • JPG</span>
-              <span class="compare-badge badge-after">Вектор • CDR</span>
-              <div class="compare-layer compare-after"><img class="compare-photo" id="vecImgAfter" alt="Вектор"><div class="compare-svg" id="vecSvgAfter"></div></div>
-              <div class="compare-layer compare-before"><img class="compare-photo" id="vecImgBefore" alt="Растр"><div class="compare-svg" id="vecSvgBefore"></div></div>
-              <div class="compare-line"><div class="compare-knob">↔</div></div>
-            </div>
-            <div class="stage-controls">
-              <button type="button" class="mini-btn active" onclick="setVectorExample(0, this)">Монограмма</button>
-              <button type="button" class="mini-btn" onclick="setVectorExample(1, this)">Кристалл</button>
-              <button type="button" class="mini-btn" onclick="setVectorExample(2, this)">Печать</button>
-              <button type="button" class="mini-btn active" id="toggleNodesBtn" onclick="toggleVecNodes(this)">Узлы</button>
-              <button type="button" class="mini-btn" id="toggleWireBtn" onclick="toggleWireframe(this)">Каркас</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="grace-divider" aria-hidden="true">❄</div>
-
-    <!-- === 05. ПРОЧЕЕ РАЗНОЕ («ЗИМНИЙ АРХИВ») === -->
-    <section class="reveal" id="misc">
-      <div class="container">
-        <div class="misc-head">
-          <div>
-            <div class="sec-num">05 — Зимний архив</div>
-            <h2>Прочее <em>разное</em></h2>
-            <p class="sec-desc" style="margin-bottom:0; max-width:560px;">Календарики, открытки, подарочные сертификаты, стикерпаки и штучные заказы. Карточки можно бережно передвигать мышкой.</p>
-          </div>
-          <button type="button" class="mini-btn" onclick="scatterMisc()">❄ Переложить</button>
-        </div>
-
-        <div class="misc-board" id="miscStage">
-          <div class="misc-item"><div class="misc-thumb"><span class="misc-ph">70×100</span><img src="misc1.jpg" alt="Календарик" onerror="this.remove()"></div><div class="misc-body"><div class="misc-cat">Календарик</div><div class="misc-title">Карманный 2027</div></div></div>
-          <div class="misc-item"><div class="misc-thumb"><span class="misc-ph">Открытка</span><img src="misc2.jpg" alt="Открытка" onerror="this.remove()"></div><div class="misc-body"><div class="misc-cat">Праздник</div><div class="misc-title">Открытка 4+4</div></div></div>
-          <div class="misc-item"><div class="misc-thumb"><span class="misc-ph">Сертификат</span><img src="misc3.jpg" alt="Сертификат" onerror="this.remove()"></div><div class="misc-body"><div class="misc-cat">Подарок</div><div class="misc-title">Сертификат</div></div></div>
-          <div class="misc-item"><div class="misc-thumb"><span class="misc-ph">Домик</span><img src="misc4.jpg" alt="Календарь-домик" onerror="this.remove()"></div><div class="misc-body"><div class="misc-cat">Настольный</div><div class="misc-title">Календарь-домик</div></div></div>
-          <div class="misc-item"><div class="misc-thumb"><span class="misc-ph">Стикеры</span><img src="misc5.jpg" alt="Стикерпак" onerror="this.remove()"></div><div class="misc-body"><div class="misc-cat">Контур реза</div><div class="misc-title">Стикерпак</div></div></div>
-          <div class="misc-item"><div class="misc-thumb"><span class="misc-ph">Приглашение</span><img src="misc6.jpg" alt="Приглашение" onerror="this.remove()"></div><div class="misc-body"><div class="misc-cat">Событие</div><div class="misc-title">Приглашение</div></div></div>
-        </div>
-
-        <div class="wide-price-box price-scope">
-          <span class="prepress-note">Только дизайн и допечатная подготовка • BYN</span>
-          <div class="price-list wide-price-grid">
-            <div class="price-item selected" data-name="Календарик / открытка / стикер" data-price="40">
-              <div><div class="price-name">Календарик / открытка</div><div class="price-note">Карманный календарь, открытка или наклейка с контуром реза</div></div>
-              <div class="price-val">от 40<span>BYN</span></div>
-            </div>
-            <div class="price-item" data-name="Подарочный сертификат / приглашение" data-price="60">
-              <div><div class="price-name">Сертификат / приглашение</div><div class="price-note">Двусторонний макет + техническая подготовка к печати</div></div>
-              <div class="price-val">от 60<span>BYN</span></div>
-            </div>
-            <div class="price-item" data-name="Календарь-домик или квартальный" data-price="85">
-              <div><div class="price-name">Календарь-домик / кварт.</div><div class="price-note">Шапка, рекламные поля, сетка и раскладка под сборку</div></div>
-              <div class="price-val">от 85<span>BYN</span></div>
-            </div>
-          </div>
-          <div class="order-bar">
-            <div><div class="order-lbl">Ориентировочно</div><div class="order-sum">от 40 <span>BYN</span></div></div>
-            <a class="btn order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Обсудить задачу</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- === КОНТАКТЫ + ВАЙБКОДЕР === -->
-    <footer id="contacts">
-      <div class="container">
-        <div class="sec-num" style="justify-content:center">06 — Контакты</div>
-        <h2>Обсудить <em>ваш</em> проект</h2>
-        <p class="sec-desc" style="max-width:460px; margin:0 auto;">Напишите задачу, формат и желаемые сроки — бережно соберу макет и подготовлю его для типографии.</p>
-
-        <div class="footer-links">
-          <a class="btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Telegram</a>
-          <a class="btn btn-ghost" href="mailto:твой@email.com">Email</a>
-          <a class="btn btn-ghost" href="https://behance.net/ТВОЙ_НИК" target="_blank">Behance</a>
-        </div>
-
-        <div class="signature">❄ Имя Фамилия ❄</div>
+        <div class="serif" style="font-size:18px; letter-spacing:0.32em; text-transform:uppercase; color:rgba(204,232,248,0.6);">❄ Имя Фамилия • 2026 ❄</div>
 
         <div class="vibe-wrap">
           <button type="button" class="vibe-btn" id="vibeBtn">✦ да, я вайбкодер и горжусь этим</button>
           <div class="vibe-status" id="vibeStatus">коснитесь печати</div>
         </div>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="" alt=""></div>
 
   <script>
     const TELEGRAM_USER = "ТВОЙ_НИК"; // Укажи свой логин в Telegram без @
 
-    // === 1. ПЕРЕКЛЮЧАТЕЛЬ «УТРЕННИЙ ИНЕЙ / СУМЕРКИ» ===
-    const modeBtn = document.getElementById('modeToggleBtn');
-    modeBtn.addEventListener('click', () => {
-      const dark = document.body.dataset.mode === 'frost';
-      document.body.dataset.mode = dark ? 'twilight' : 'frost';
-      modeBtn.textContent = dark ? '☀ Утро' : '☾ Сумерки';
-    });
+    // === 1. ДВУХСЛОЙНЫЙ СНЕГ + РЕАКЦИЯ ПОГОДЫ НА ПРОКРУТКУ (ЛЕС → МЕТЕЛЬ → СУГРОБЫ → ОЗЕРО) ===
+    const backC = document.getElementById('snowBack'), bCtx = backC.getContext('2d');
+    const frontC = document.getElementById('snowFront'), fCtx = frontC.getContext('2d');
+    const weatherEl = document.getElementById('weatherState');
+    const blizzardEl = document.getElementById('blizzardZone');
+    const snowfieldEl = document.getElementById('snowfield');
+    const lakeEl = document.getElementById('lake');
 
-    // === 2. ИЗЯЩНЫЙ ХОЛСТ: НЕВЕСОМЫЙ СНЕГ + РАСТУЩИЕ УЗОРЫ ИНЕЯ + ИСКРЫ ===
-    const canvas = document.getElementById('crystalCanvas'), ctx = canvas.getContext('2d');
-    const mouse = { x: -999, y: -999, active: false };
-    let snow = [], blooms = [], trails = [], rings = [];
-
-    function getRgb(varName) {
-      return getComputedStyle(document.body).getPropertyValue(varName).trim() || '61, 111, 148';
-    }
+    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
+    let backFlakes = [], frontFlakes = [], puffs = [];
+    let windTarget = 0.4, windCur = 0.4, speedTarget = 1, speedCur = 1, isLightZone = false;
 
     function initSnow() {
-      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-      snow = Array.from({ length: 64 }, () => ({
-        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        r: 0.9 + Math.random() * 2.2,
-        vy: 0.25 + Math.random() * 0.55,
-        vx: (Math.random() - 0.5) * 0.25,
-        phase: Math.random() * Math.PI * 2,
-        a: 0.22 + Math.random() * 0.45,
-        star: Math.random() < 0.28
+      backC.width = frontC.width = window.innerWidth;
+      backC.height = frontC.height = window.innerHeight;
+      backFlakes = Array.from({ length: 95 }, () => ({
+        x: Math.random() * backC.width, y: Math.random() * backC.height,
+        r: 0.9 + Math.random() * 1.9, vy: 0.45 + Math.random() * 0.85,
+        phase: Math.random() * Math.PI * 2, a: 0.28 + Math.random() * 0.5
+      }));
+      frontFlakes = Array.from({ length: 34 }, () => ({
+        x: Math.random() * frontC.width, y: Math.random() * frontC.height,
+        r: 2 + Math.random() * 2.6, vy: 0.85 + Math.random() * 1.15,
+        phase: Math.random() * Math.PI * 2, a: 0.25 + Math.random() * 0.45
       }));
     }
     initSnow();
     window.addEventListener('resize', initSnow);
 
-    function spawnFrostBloom(x, y, maxR) {
-      blooms.push({
-        x, y, r: 0, maxR: maxR || (38 + Math.random() * 34),
-        rot: Math.random() * Math.PI, alpha: 0.85,
-        branches: 6
-      });
-      rings.push({ x, y, r: 6, maxR: (maxR || 55) * 1.4, a: 0.45 });
-    }
-
-    function drawMiniCrystal(x, y, r, rot, alpha, rgb) {
-      if (r < 2) return;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-      ctx.lineWidth = 0.9;
-      ctx.lineCap = 'round';
-      for (let i = 0; i < 6; i++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(0, -r);
-        if (r > 12) {
-          const b1 = r * 0.45, b2 = r * 0.72, s1 = r * 0.22, s2 = r * 0.16;
-          ctx.moveTo(0, -b1); ctx.lineTo(-s1, -b1 - s1 * 0.85);
-          ctx.moveTo(0, -b1); ctx.lineTo(s1, -b1 - s1 * 0.85);
-          ctx.moveTo(0, -b2); ctx.lineTo(-s2, -b2 - s2 * 0.85);
-          ctx.moveTo(0, -b2); ctx.lineTo(s2, -b2 - s2 * 0.85);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    let lastTrail = 0;
-    window.addEventListener('mousemove', e => {
-      mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
-      const now = performance.now();
-      if (now - lastTrail > 45) {
-        lastTrail = now;
-        trails.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 0.4, vy: 0.25 + Math.random() * 0.4, r: 1.4 + Math.random() * 1.4, a: 0.55 });
-      }
-    }, { passive: true });
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; }, { passive: true });
     window.addEventListener('mouseleave', () => { mouse.active = false; });
 
-    window.addEventListener('dblclick', e => {
-      if (e.target.closest('button, a, .compare-box, .bc-stage, .card-stack')) return;
-      spawnFrostBloom(e.clientX, e.clientY, 44 + Math.random() * 30);
-    });
-    document.getElementById('bloomHintBtn').addEventListener('click', () => {
-      spawnFrostBloom(window.innerWidth * (0.22 + Math.random() * 0.56), window.innerHeight * (0.22 + Math.random() * 0.5), 56);
-    });
-
-    function renderCanvas(now) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const snowRgb = getRgb('--snow');
-      const crysRgb = getRgb('--crystal');
-
-      // Невесомый снег
-      snow.forEach(s => {
-        s.y += s.vy;
-        s.x += s.vx + Math.sin(now * 0.0009 + s.phase) * 0.35;
-        if (mouse.active) {
-          const dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.hypot(dx, dy);
-          if (d < 85 && d > 1) { s.x += (dx / d) * 0.9; s.y += (dy / d) * 0.6; }
-        }
-        if (s.y > canvas.height + 10) { s.y = -10; s.x = Math.random() * canvas.width; }
-        if (s.x > canvas.width + 10) s.x = -10;
-        if (s.x < -10) s.x = canvas.width + 10;
-
-        if (s.star) {
-          drawMiniCrystal(s.x, s.y, s.r * 2.1, now * 0.0004 + s.phase, s.a * 0.85, snowRgb);
-        } else {
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${snowRgb}, ${s.a.toFixed(3)})`; ctx.fill();
-        }
-      });
-
-      // Изящный шлейф за курсором и салют
-      for (let i = trails.length - 1; i >= 0; i--) {
-        const t = trails[i];
-        t.x += t.vx; t.y += t.vy;
-        if (t.grav) t.vy += 0.05;
-        t.a -= t.decay || 0.015;
-        if (t.a <= 0) { trails.splice(i, 1); continue; }
-        if (t.crystal) {
-          drawMiniCrystal(t.x, t.y, t.r, t.rot || 0, t.a, crysRgb);
-        } else {
-          ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${crysRgb}, ${t.a.toFixed(3)})`; ctx.fill();
-        }
+    function spawnSnowPuff(x, y, count, color) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2, spd = 1.4 + Math.random() * 3.8;
+        puffs.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, r: 1.5 + Math.random() * 2.5, a: 0.9, col: color || '255,255,255' });
       }
-
-      // Расцветающие кристаллы инея
-      for (let i = blooms.length - 1; i >= 0; i--) {
-        const b = blooms[i];
-        b.r += (b.maxR - b.r) * 0.075;
-        if (b.maxR - b.r < 1.2) b.alpha -= 0.0045;
-        if (b.alpha <= 0) { blooms.splice(i, 1); continue; }
-        drawMiniCrystal(b.x, b.y, b.r, b.rot, b.alpha, crysRgb);
-      }
-
-      // Тонкие расходящиеся кольца
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const rg = rings[i];
-        rg.r += (rg.maxR - rg.r) * 0.06 + 0.4; rg.a *= 0.95;
-        if (rg.a < 0.015) { rings.splice(i, 1); continue; }
-        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${crysRgb}, ${rg.a.toFixed(3)})`; ctx.lineWidth = 0.8; ctx.stroke();
-      }
-
-      requestAnimationFrame(renderCanvas);
     }
-    requestAnimationFrame(renderCanvas);
 
-    // === 3. ИНТЕРАКТИВНЫЙ МЕДАЛЬОН-КРИСТАЛЛ В ШАПКЕ ===
-    (function initMedallion() {
-      const med = document.getElementById('crystalMedallion');
-      const cap = document.getElementById('medallionCaption');
-      const notes = [
-        'Чистота линий, как у свежего инея',
-        'CMYK, 300 DPI и безупречные вылеты',
-        'Шрифты переведены в кривые с особой нежностью',
-        'Тишина, порядок и выверенная типографика'
-      ];
-      let idx = 0;
+    // Параллакс леса, отслеживание зоны метели и движение лент макетов
+    const forestLayers = document.querySelectorAll('.forest-layer');
+    const heroContent = document.getElementById('heroContent');
+    const trackLeft = document.getElementById('trackLeft');
+    let scrollYCur = 0;
 
-      med.addEventListener('mousemove', e => {
-        const r = med.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        med.style.transform = `rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg)`;
-      });
-      med.addEventListener('mouseleave', () => { med.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+    function updateEnvironment(now) {
+      scrollYCur += (window.scrollY - scrollYCur) * 0.12;
 
-      med.addEventListener('click', () => {
-        const r = med.getBoundingClientRect();
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        med.classList.add('chime');
-        setTimeout(() => med.classList.remove('chime'), 650);
-        rings.push({ x: cx, y: cy, r: 90, maxR: 230, a: 0.55 });
-        for (let i = 0; i < 12; i++) {
-          const ang = (Math.PI * 2 / 12) * i + Math.random() * 0.3;
-          trails.push({ x: cx + Math.cos(ang) * 90, y: cy + Math.sin(ang) * 90, vx: Math.cos(ang) * 1.4, vy: Math.sin(ang) * 1.4, r: 6 + Math.random() * 5, rot: ang, a: 0.75, decay: 0.012, crystal: true });
+      // Параллакс зимнего леса
+      if (scrollYCur < window.innerHeight * 1.2) {
+        forestLayers.forEach(l => {
+          const sp = Number(l.dataset.parallax || 0.2);
+          l.style.transform = `translate3d(0, ${(scrollYCur * sp).toFixed(1)}px, 0)`;
+        });
+        if (heroContent) {
+          heroContent.style.transform = `translate3d(0, ${(scrollYCur * 0.28).toFixed(1)}px, 0)`;
+          heroContent.style.opacity = Math.max(0, 1 - scrollYCur / (window.innerHeight * 0.72)).toFixed(3);
         }
-        cap.textContent = notes[idx++ % notes.length];
-      });
-    })();
+      }
 
-    // === 4. ВИЗИТКИ (3D КАРУСЕЛЬ) ===
+      // Горизонтальное скольжение полосы макетов при скролле
+      if (trackLeft) {
+        const tr = trackLeft.parentElement.getBoundingClientRect();
+        const progress = (window.innerHeight - tr.top) / (window.innerHeight + tr.height);
+        const clamped = Math.max(-0.2, Math.min(1.2, progress));
+        const maxShift = Math.max(0, trackLeft.scrollWidth - window.innerWidth + 80);
+        trackLeft.style.transform = `translate3d(${(-clamped * maxShift * 0.85).toFixed(1)}px, 0, 0)`;
+      }
+
+      // Проверяем, где сейчас пользователь: Лес / Метель / Сугробы / Озеро
+      const vh = window.innerHeight;
+      const bRect = blizzardEl.getBoundingClientRect();
+      const sRect = snowfieldEl.getBoundingClientRect();
+      const lRect = lakeEl.getBoundingClientRect();
+
+      if (bRect.top < vh * 0.75 && bRect.bottom > vh * 0.2) {
+        windTarget = 5.6; speedTarget = 2.6; isLightZone = false;
+        weatherEl.textContent = '🌨️ Метель';
+      } else if (sRect.top < vh * 0.65 && sRect.bottom > vh * 0.25) {
+        windTarget = 0.7; speedTarget = 1.05; isLightZone = true;
+        weatherEl.textContent = '❄ Сугробы';
+      } else if (lRect.top < vh * 0.65 && lRect.bottom > vh * 0.15) {
+        windTarget = 0.35; speedTarget = 0.75; isLightZone = false;
+        weatherEl.textContent = '🧊 Лёд озера';
+      } else if (lRect.bottom <= vh * 0.15) {
+        windTarget = 0.2; speedTarget = 0.65; isLightZone = false;
+        weatherEl.textContent = '✦ Тёплый берег';
+      } else {
+        windTarget = 0.3; speedTarget = 0.85; isLightZone = false;
+        weatherEl.textContent = '❄ Тихий лес';
+      }
+
+      windCur += (windTarget - windCur) * 0.04;
+      speedCur += (speedTarget - speedCur) * 0.04;
+
+      // Рисуем оба слоя снега
+      bCtx.clearRect(0, 0, backC.width, backC.height);
+      fCtx.clearRect(0, 0, frontC.width, frontC.height);
+      const flakeCol = isLightZone ? '115, 155, 190' : '232, 246, 255';
+
+      function drawLayer(ctx, arr, w, h, streakScale) {
+        arr.forEach(f => {
+          f.y += f.vy * speedCur;
+          f.x += windCur + Math.sin(now * 0.0012 + f.phase) * 0.4;
+          if (mouse.active) {
+            const dx = f.x - mouse.x, dy = f.y - mouse.y, d = Math.hypot(dx, dy);
+            if (d < 85 && d > 1) { f.x += (dx / d) * 1.1; f.y += (dy / d) * 0.7; }
+          }
+          if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
+
+          if (windCur > 2.4) {
+            ctx.beginPath();
+            ctx.moveTo(f.x, f.y);
+            ctx.lineTo(f.x - windCur * streakScale, f.y - f.vy * speedCur * 1.6);
+            ctx.strokeStyle = `rgba(240, 250, 255, ${(f.a * 0.75).toFixed(3)})`;
+            ctx.lineWidth = f.r * 0.85; ctx.lineCap = 'round'; ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${flakeCol}, ${f.a.toFixed(3)})`;
+            ctx.fill();
+          }
+        });
+      }
+
+      drawLayer(bCtx, backFlakes, backC.width, backC.height, 2.2);
+      drawLayer(fCtx, frontFlakes, frontC.width, frontC.height, 3.2);
+
+      // Снежные облачка при стряхивании и салюте
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const p = puffs[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.07; p.a -= 0.018;
+        if (p.a <= 0) { puffs.splice(i, 1); continue; }
+        fCtx.beginPath(); fCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fCtx.fillStyle = `rgba(${p.col}, ${p.a.toFixed(3)})`; fCtx.fill();
+      }
+
+      requestAnimationFrame(updateEnvironment);
+    }
+    requestAnimationFrame(updateEnvironment);
+
+    // === 2. СТРЯХИВАНИЕ СНЕГА С КАРТОЧЕК В СУГРОБАХ ===
     function openCardImg(el) {
       const img = el.querySelector('img');
       if (img && img.naturalWidth > 0) {
@@ -1052,149 +943,224 @@
       }
     }
 
-    (function initCardDeck() {
-      const stage = document.getElementById('bcStage');
-      const cards = Array.from(stage.querySelectorAll('.bc-card')), n = cards.length;
-      let pos = 0, targetPos = 0, dragging = false, lastX = 0, dragDist = 0, paused = false;
-
-      window.stepCards = dir => { targetPos += dir; };
-      stage.addEventListener('mouseenter', () => { paused = true; });
-      stage.addEventListener('mouseleave', () => { paused = false; });
-      stage.addEventListener('pointerdown', e => { dragging = true; dragDist = 0; lastX = e.clientX; stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId); });
-      stage.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; dragDist += Math.abs(dx); targetPos -= dx * 0.0065; });
-      const endDrag = () => { if (!dragging) return; dragging = false; stage.classList.remove('dragging'); targetPos = Math.round(targetPos); };
-      stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
-
-      cards.forEach((card, i) => {
-        card.addEventListener('click', () => {
-          if (dragDist > 8) return;
-          const active = ((Math.round(targetPos) % n) + n) % n;
-          if (active === i) openCardImg(card);
-          else { let diff = i - active; if (diff > n / 2) diff -= n; if (diff < -n / 2) diff += n; targetPos += diff; }
-        });
-      });
-
-      function render() {
-        if (!dragging && !paused) targetPos += 0.0018;
-        pos += (targetPos - pos) * 0.095;
-        const spread = Math.min(182, stage.clientWidth * 0.27);
-        cards.forEach((card, i) => {
-          let d = ((i - pos) % n + n) % n; if (d > n / 2) d -= n;
-          const absD = Math.abs(d);
-          card.style.transform = `translate3d(${(d * spread).toFixed(1)}px, ${(absD * 9).toFixed(1)}px, ${(-absD * 115).toFixed(1)}px) rotateY(${(-d * 22).toFixed(1)}deg) rotateZ(${(d * 2.5).toFixed(1)}deg) scale(${Math.max(0.74, 1 - absD * 0.12).toFixed(3)})`;
-          card.style.opacity = Math.max(0, 1 - absD * 0.36).toFixed(3);
-          card.style.zIndex = Math.round(50 - absD * 10);
-          card.style.pointerEvents = absD < 2.2 ? 'auto' : 'none';
-        });
-        requestAnimationFrame(render);
-      }
-      requestAnimationFrame(render);
-    })();
-
-    // === 5. СТОПКИ ФЛАЕРОВ И ДОРХЕНГЕРОВ ===
-    document.querySelectorAll('.card-stack').forEach(stack => {
-      stack.addEventListener('click', () => {
-        const items = Array.from(stack.querySelectorAll('.stack-item')), n = items.length;
-        items.forEach(item => { item.dataset.pos = (Number(item.dataset.pos) - 1 + n) % n; });
+    document.querySelectorAll('.snow-card-wrap').forEach(wrap => {
+      wrap.addEventListener('mouseenter', () => {
+        const r = wrap.getBoundingClientRect();
+        spawnSnowPuff(r.left + r.width / 2, r.top + 8, 12, '255,255,255');
+        wrap.classList.add('shaken');
       });
     });
 
-    // === 6. 3D-БУКЛЕТ И ЛИСТОВКИ ===
+    window.shakeAndOpen = function(wrap) {
+      const r = wrap.getBoundingClientRect();
+      spawnSnowPuff(r.left + r.width / 2, r.top + 14, 18, '255,255,255');
+      openCardImg(wrap);
+    };
+
+    // === 3. 3D-ЕВРОБУКЛЕТ ===
     const bookletFiles = ['buklet1.jpg', 'buklet2.jpg', 'buklet3.jpg'];
     let curBooklet = 0;
 
-    function loadBookletSpread(idx) {
+    function loadBooklet(idx) {
       const wrap = document.getElementById('trifoldWrap'), panels = wrap.querySelectorAll('.tri-panel');
-      const testImg = new Image();
-      testImg.onload = () => { panels.forEach(p => { p.style.backgroundImage = `url('${bookletFiles[idx]}')`; }); wrap.classList.add('img-loaded'); };
-      testImg.onerror = () => {
-        panels.forEach(p => { p.style.backgroundImage = ''; }); wrap.classList.remove('img-loaded');
-        wrap.querySelector('.p-left .tri-heading').textContent = `Буклет ${idx + 1} • Клапан`;
-        wrap.querySelector('.p-mid .tri-heading').textContent = `Буклет ${idx + 1} • Центр`;
-        wrap.querySelector('.p-right .tri-heading').textContent = `Буклет ${idx + 1} • Обложка`;
-      };
-      testImg.src = bookletFiles[idx];
+      const img = new Image();
+      img.onload = () => { panels.forEach(p => { p.style.backgroundImage = `url('${bookletFiles[idx]}')`; }); wrap.classList.add('img-loaded'); };
+      img.onerror = () => { panels.forEach(p => { p.style.backgroundImage = ''; }); wrap.classList.remove('img-loaded'); };
+      img.src = bookletFiles[idx];
     }
-    loadBookletSpread(0);
+    loadBooklet(0);
 
-    window.toggleFold = () => {
+    window.toggleFold = function() {
       const folded = document.getElementById('trifoldScene').classList.toggle('folded');
-      document.getElementById('foldToggleBtn').textContent = folded ? 'Развернуть' : 'Сложить (3D)';
+      document.getElementById('foldBtn').textContent = folded ? 'Развернуть' : 'Сложить (3D)';
     };
     document.getElementById('trifoldScene').addEventListener('click', toggleFold);
-    window.cycleBooklet = () => { curBooklet = (curBooklet + 1) % bookletFiles.length; loadBookletSpread(curBooklet); };
-    window.switchPrintView = mode => {
-      const isB = mode === 'booklet';
-      document.getElementById('trifoldScene').classList.toggle('hidden', !isB);
-      document.getElementById('leafletsDeck').classList.toggle('active', !isB);
-      document.getElementById('tabBooklet').classList.toggle('active', isB);
-      document.getElementById('tabLeaflet').classList.toggle('active', !isB);
-      document.getElementById('foldToggleBtn').style.display = isB ? '' : 'none';
-      document.getElementById('nextBookletBtn').style.display = isB ? '' : 'none';
-    };
+    window.cycleBooklet = () => { curBooklet = (curBooklet + 1) % bookletFiles.length; loadBooklet(curBooklet); };
 
-    (function initLeafletsDeck() {
-      const cards = Array.from(document.querySelectorAll('#leafletsDeck .leaflet-card'));
-      cards.forEach(card => {
-        card.addEventListener('click', () => {
-          const pos = Number(card.dataset.pos);
-          if (pos === 1) {
-            const img = card.querySelector('img');
-            if (img && img.naturalWidth > 0) openCardImg(card);
-            else cards.forEach(c => { c.dataset.pos = (Number(c.dataset.pos) + 1) % 3; });
-          } else {
-            const dir = pos === 0 ? 1 : 2;
-            cards.forEach(c => { c.dataset.pos = (Number(c.dataset.pos) + dir) % 3; });
-          }
-        });
+    // === 4. ЗАМЁРЗШЕЕ ОЗЕРО: ФИЗИКА СКОЛЬЖЕНИЯ КАРТОЧЕК + ТРЕЩИНЫ ЛЬДА ПО КЛИКУ ===
+    (function initFrozenLake() {
+      const rink = document.getElementById('iceRink');
+      const iceC = document.getElementById('iceCanvas'), iCtx = iceC.getContext('2d');
+      const cardEls = Array.from(rink.querySelectorAll('.ice-card'));
+      const cracks = [], trails = [];
+      let topZ = 10;
+
+      function sizeIce() { iceC.width = rink.clientWidth; iceC.height = rink.clientHeight; }
+      sizeIce(); window.addEventListener('resize', sizeIce);
+
+      // Начальная раскладка карточек на льду
+      const bodies = cardEls.map((el, i) => {
+        const cols = 3, row = Math.floor(i / cols), col = i % cols;
+        const w = rink.clientWidth, h = rink.clientHeight;
+        return {
+          el,
+          x: Math.max(16, (w / cols) * col + (w / cols - el.offsetWidth) / 2),
+          y: Math.max(18, row * (h * 0.44) + 34 + (col % 2) * 20),
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.3,
+          rot: (Math.random() - 0.5) * 8,
+          vrot: 0,
+          dragging: false
+        };
       });
+
+      // Трещина льда по клику
+      function makeCrack(x, y) {
+        const branches = [];
+        const count = 5 + Math.floor(Math.random() * 4);
+        for (let i = 0; i < count; i++) {
+          let ang = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.5;
+          let cx = x, cy = y;
+          const pts = [{ x: cx, y: cy }];
+          const segs = 3 + Math.floor(Math.random() * 3);
+          for (let s = 0; s < segs; s++) {
+            const len = 16 + Math.random() * 26;
+            ang += (Math.random() - 0.5) * 0.6;
+            cx += Math.cos(ang) * len; cy += Math.sin(ang) * len;
+            pts.push({ x: cx, y: cy });
+          }
+          branches.push(pts);
+        }
+        cracks.push({ branches, alpha: 0.85, progress: 0 });
+      }
+
+      rink.addEventListener('click', e => {
+        if (e.target.closest('.ice-card')) return;
+        const r = rink.getBoundingClientRect();
+        makeCrack(e.clientX - r.left, e.clientY - r.top);
+      });
+
+      // Перетаскивание и толчок карточек по льду
+      bodies.forEach(b => {
+        let lastX = 0, lastY = 0, moved = 0;
+        b.el.addEventListener('pointerdown', e => {
+          b.dragging = true; moved = 0; b.vx = 0; b.vy = 0; b.vrot = 0;
+          lastX = e.clientX; lastY = e.clientY;
+          b.el.classList.add('grabbing'); b.el.style.zIndex = ++topZ;
+          b.el.setPointerCapture(e.pointerId);
+        });
+        b.el.addEventListener('pointermove', e => {
+          if (!b.dragging) return;
+          const dx = e.clientX - lastX, dy = e.clientY - lastY;
+          lastX = e.clientX; lastY = e.clientY;
+          moved += Math.hypot(dx, dy);
+          b.x += dx; b.y += dy;
+          b.vx = dx * 0.78; b.vy = dy * 0.78;
+          b.vrot = dx * 0.06;
+        });
+        const release = () => {
+          if (!b.dragging) return;
+          b.dragging = false; b.el.classList.remove('grabbing');
+          if (moved < 6) openCardImg(b.el);
+        };
+        b.el.addEventListener('pointerup', release);
+        b.el.addEventListener('pointercancel', release);
+      });
+
+      window.kickIceCards = () => {
+        bodies.forEach(b => {
+          b.vx = (Math.random() - 0.5) * 14;
+          b.vy = (Math.random() - 0.5) * 10;
+          b.vrot = (Math.random() - 0.5) * 2.2;
+        });
+        makeCrack(iceC.width * 0.5, iceC.height * 0.5);
+      };
+
+      function stepIce() {
+        const w = rink.clientWidth, h = rink.clientHeight;
+        iCtx.clearRect(0, 0, iceC.width, iceC.height);
+
+        // Рисуем тонкие следы скольжения на льду
+        for (let i = trails.length - 1; i >= 0; i--) {
+          const t = trails[i]; t.a -= 0.01;
+          if (t.a <= 0) { trails.splice(i, 1); continue; }
+          iCtx.beginPath(); iCtx.arc(t.x, t.y, 1.4, 0, Math.PI * 2);
+          iCtx.fillStyle = `rgba(186, 230, 253, ${t.a.toFixed(3)})`; iCtx.fill();
+        }
+
+        // Рисуем трещины на льду
+        for (let i = cracks.length - 1; i >= 0; i--) {
+          const c = cracks[i];
+          c.progress = Math.min(1, c.progress + 0.14);
+          if (c.progress >= 1) c.alpha -= 0.004;
+          if (c.alpha <= 0) { cracks.splice(i, 1); continue; }
+          iCtx.strokeStyle = `rgba(210, 240, 255, ${c.alpha.toFixed(3)})`;
+          iCtx.lineWidth = 1.1;
+          c.branches.forEach(pts => {
+            iCtx.beginPath(); iCtx.moveTo(pts[0].x, pts[0].y);
+            const limit = Math.max(1, Math.floor(pts.length * c.progress));
+            for (let k = 1; k < limit; k++) iCtx.lineTo(pts[k].x, pts[k].y);
+            iCtx.stroke();
+          });
+        }
+
+        // Обновляем физику карточек
+        bodies.forEach(b => {
+          const cw = b.el.offsetWidth, ch = b.el.offsetHeight;
+          if (!b.dragging) {
+            b.x += b.vx; b.y += b.vy; b.rot += b.vrot;
+            b.vx *= 0.976; b.vy *= 0.976; b.vrot *= 0.96;
+
+            if (Math.hypot(b.vx, b.vy) > 1.2) {
+              trails.push({ x: b.x + cw / 2, y: b.y + ch, a: 0.35 });
+            }
+          }
+          // Мягкий отскок от берегов озера
+          if (b.x < 10) { b.x = 10; b.vx = Math.abs(b.vx) * 0.72; }
+          if (b.x > w - cw - 10) { b.x = w - cw - 10; b.vx = -Math.abs(b.vx) * 0.72; }
+          if (b.y < 10) { b.y = 10; b.vy = Math.abs(b.vy) * 0.72; }
+          if (b.y > h - ch - 28) { b.y = h - ch - 28; b.vy = -Math.abs(b.vy) * 0.72; }
+
+          b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(1)}deg)`;
+        });
+
+        requestAnimationFrame(stepIce);
+      }
+      requestAnimationFrame(stepIce);
     })();
 
-    // === 7. ОТРИСОВКА В ВЕКТОР (ШТОРКА) ===
+    // === 5. ОТРИСОВКА В ВЕКТОР (ШТОРКА НА ЛЬДУ) ===
     const VECTOR_EXAMPLES = [
       {
         before: 'vector1-before.jpg', after: 'vector1-after.jpg',
         svg: `<svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path class="vec-shape" d="M130 26 L204 110 L130 194 L56 110 Z" fill="rgba(61,111,148,0.08)" stroke="currentColor" stroke-width="1.8"/>
-          <path class="vec-shape" d="M94 140 L130 62 L166 140 M106 116 H154" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle class="vec-shape" cx="130" cy="44" r="3" fill="currentColor"/>
+          <g class="vec-shape" stroke="#e0f4ff" stroke-width="2.4" stroke-linecap="round">
+            <line x1="130" y1="26" x2="130" y2="194"/><line x1="57" y1="68" x2="203" y2="152"/><line x1="203" y1="68" x2="57" y2="152"/>
+            <path d="M116 44 L130 58 L144 44 M116 176 L130 162 L144 176 M78 64 L82 84 L64 88 M182 156 L178 136 L196 132"/>
+          </g>
+          <polygon class="vec-shape" points="130,84 152,97 152,123 130,136 108,123 108,97" fill="rgba(138,212,245,0.2)" stroke="#8ad4f5" stroke-width="2.2"/>
           <g class="vec-nodes">
-            <line x1="130" y1="26" x2="178" y2="26" stroke="#3d6f94" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle cx="178" cy="26" r="2.8" fill="#3d6f94"/>
-            <rect x="127" y="23" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="201" y="107" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="127" y="191" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="53" y="107" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
+            <rect x="127" y="23" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="127" y="191" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="54" y="65" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="200" y="149" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
           </g>
         </svg>`
       },
       {
         before: 'vector2-before.jpg', after: 'vector2-after.jpg',
         svg: `<svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g class="vec-shape" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="130" y1="28" x2="130" y2="192"/><line x1="59" y1="69" x2="201" y2="151"/><line x1="201" y1="69" x2="59" y2="151"/>
-            <path d="M118 44 L130 56 L142 44 M118 176 L130 164 L142 176"/>
-          </g>
-          <polygon class="vec-shape" points="130,84 152,97 152,123 130,136 108,123 108,97" fill="rgba(61,111,148,0.12)" stroke="currentColor" stroke-width="1.8"/>
+          <path class="vec-shape" d="M130 26 L204 110 L130 194 L56 110 Z" fill="rgba(138,212,245,0.12)" stroke="#e0f4ff" stroke-width="2.2"/>
+          <path class="vec-shape" d="M94 140 L130 62 L166 140 M106 116 H154" stroke="#8ad4f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           <g class="vec-nodes">
-            <rect x="127" y="25" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="127" y="189" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="56" y="66" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="198" y="148" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
+            <rect x="127" y="23" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="201" y="107" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="127" y="191" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="53" y="107" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
           </g>
         </svg>`
       },
       {
         before: 'vector3-before.jpg', after: 'vector3-after.jpg',
         svg: `<svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle class="vec-shape" cx="130" cy="110" r="74" stroke="currentColor" stroke-width="2"/>
-          <circle class="vec-shape" cx="130" cy="110" r="62" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
-          <path class="vec-shape" d="M130 62 C142 94, 152 104, 178 110 C152 116, 142 126, 130 158 C118 126, 108 116, 82 110 C108 104, 118 94, 130 62 Z" fill="rgba(61,111,148,0.12)" stroke="currentColor" stroke-width="1.8"/>
+          <circle class="vec-shape" cx="130" cy="110" r="74" stroke="#e0f4ff" stroke-width="2.4"/>
+          <circle class="vec-shape" cx="130" cy="110" r="60" stroke="#8ad4f5" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <path class="vec-shape" d="M130 62 C142 94, 152 104, 178 110 C152 116, 142 126, 130 158 C118 126, 108 116, 82 110 C108 104, 118 94, 130 62 Z" fill="rgba(138,212,245,0.18)" stroke="#e0f4ff" stroke-width="2"/>
           <g class="vec-nodes">
-            <rect x="127" y="33" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="201" y="107" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="127" y="181" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
-            <rect x="53" y="107" width="6" height="6" fill="#fff" stroke="#3d6f94" stroke-width="1.5"/>
+            <rect x="127" y="33" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="201" y="107" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="127" y="181" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
+            <rect x="53" y="107" width="6" height="6" fill="#071626" stroke="#8ad4f5" stroke-width="1.6"/>
           </g>
         </svg>`
       }
@@ -1203,7 +1169,7 @@
     window.setVectorExample = function(idx, btn) {
       const ex = VECTOR_EXAMPLES[idx];
       if (btn) {
-        btn.parentElement.querySelectorAll('.mini-btn:not(#toggleNodesBtn):not(#toggleWireBtn)').forEach(b => b.classList.remove('active'));
+        btn.parentElement.querySelectorAll('.mini-pill-btn:not(#toggleNodesBtn):not(#toggleWireBtn)').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
       document.getElementById('vecSvgBefore').innerHTML = ex.svg;
@@ -1230,88 +1196,87 @@
       box.addEventListener('pointerup', stop); box.addEventListener('pointercancel', stop);
     })();
 
-    // === 8. ЗИМНИЙ АРХИВ (ПЕРЕТАСКИВАЕМЫЕ КАРТОЧКИ) ===
-    const miscSlots = [{ l: 3, t: 8, r: -3.5 }, { l: 27, t: 4, r: 2.5 }, { l: 52, t: 10, r: -2.5 }, { l: 74, t: 5, r: 4 }, { l: 16, t: 50, r: 3 }, { l: 44, t: 51, r: -3.5 }];
-    let topMiscZ = 5;
+    // === 6. ЕДИНЫЙ ИНТЕРАКТИВНЫЙ ПРАЙС-КАЛЬКУЛЯТОР (BYN) НА БЕРЕГУ ===
+    const PRICES = {
+      vizitki: [
+        { name: 'Односторонняя визитка (4+0)', note: '2 концепции, 2 круга правок, CMYK + вылеты', price: 35 },
+        { name: 'Двусторонняя визитка (4+4)', note: 'Дизайн обеих сторон + подготовка к печати', price: 50, def: true },
+        { name: 'Адаптация на сотрудника', note: 'Замена ФИО и контактов в готовом макете', price: 10 }
+      ],
+      flyers: [
+        { name: 'Еврофлаер 1 сторона (99×210)', note: 'Вылеты под обрез, чистая допечатка', price: 55 },
+        { name: 'Еврофлаер 2 стороны (99×210)', note: 'Двусторонний дизайн + подготовка в типографию', price: 75, def: true },
+        { name: 'Дорхенгер (4+4 + вырубка)', note: 'Дизайн обеих сторон + точный штамп под ручку', price: 70 }
+      ],
+      booklets: [
+        { name: 'Листовка А6 / А5', note: '1 сторона от 55 BYN, 2 стороны от 75 BYN', price: 55 },
+        { name: 'Листовка А4', note: 'Рекламный лист, афиша или прайс (4+0 / 4+4)', price: 75 },
+        { name: 'Евробуклет в 3 сложения (6 полос)', note: 'А4, 2 фальца 97–100–100 мм + разметка биговки', price: 120, def: true }
+      ],
+      vector: [
+        { name: 'Простая отрисовка в вектор', note: 'Геометрический логотип, иконка, надпись или контур', price: 25 },
+        { name: 'Средняя сложность', note: 'Лого с деталями, печать, штамп, эмблема или схема', price: 45, def: true },
+        { name: 'Сложная иллюстрация / герб', note: 'Много деталей, орнамент, отрисовка с фото вручную', price: 80 }
+      ],
+      misc: [
+        { name: 'Календарик / открытка / стикер', note: 'Карманный календарь, открытка или наклейка с контуром реза', price: 40, def: true },
+        { name: 'Сертификат / приглашение', note: 'Двусторонний макет + допечатная подготовка', price: 60 },
+        { name: 'Календарь-домик или квартальный', note: 'Шапка, рекламные поля, сетка и раскладка под сборку', price: 85 }
+      ]
+    };
 
-    function placeMisc(randomize) {
-      const items = Array.from(document.querySelectorAll('#miscStage .misc-item')), slots = [...miscSlots];
-      if (randomize) slots.sort(() => Math.random() - 0.5);
-      items.forEach((el, i) => {
-        const s = slots[i % slots.length];
-        const jx = randomize ? (Math.random() * 5 - 2.5) : 0, jy = randomize ? (Math.random() * 6 - 3) : 0, jr = randomize ? (Math.random() * 12 - 6) : s.r;
-        el.style.left = Math.max(2, Math.min(76, s.l + jx)) + '%';
-        el.style.top = Math.max(4, Math.min(53, s.t + jy)) + '%';
-        el.style.transform = `rotate(${jr.toFixed(1)}deg)`;
+    const calcList = document.getElementById('calcList');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcOrderBtn = document.getElementById('calcOrderBtn');
+
+    function renderCalcCat(cat) {
+      const rows = PRICES[cat] || PRICES.vizitki;
+      calcList.innerHTML = '';
+      rows.forEach((r, idx) => {
+        const el = document.createElement('div');
+        el.className = 'calc-row' + (r.def || (!rows.some(x => x.def) && idx === 0) ? ' selected' : '');
+        el.innerHTML = `<div><div class="calc-name">${r.name}</div><div class="calc-note">${r.note}</div></div><div class="calc-val">от ${r.price}<span>BYN</span></div>`;
+        el.addEventListener('click', () => {
+          calcList.querySelectorAll('.calc-row').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          updateCalcFooter(r);
+        });
+        calcList.appendChild(el);
+        if (el.classList.contains('selected')) updateCalcFooter(r);
       });
     }
-    placeMisc(false);
-    window.scatterMisc = () => placeMisc(true);
 
-    document.querySelectorAll('#miscStage .misc-item').forEach(el => {
-      const stage = document.getElementById('miscStage');
-      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0, moved = 0;
-      el.addEventListener('pointerdown', e => {
-        if (window.innerWidth <= 960) return;
-        dragging = true; moved = 0;
-        const sr = stage.getBoundingClientRect(), er = el.getBoundingClientRect();
-        startX = e.clientX; startY = e.clientY; origLeft = er.left - sr.left; origTop = er.top - sr.top;
-        el.classList.add('dragging'); el.style.zIndex = ++topMiscZ; el.setPointerCapture(e.pointerId);
+    function updateCalcFooter(r) {
+      calcTotal.innerHTML = `от ${r.price} <span>BYN</span>`;
+      calcOrderBtn.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(`Здравствуйте! Интересует дизайн и подготовка к печати: ${r.name} (ориентир от ${r.price} BYN).`)}`;
+    }
+
+    document.querySelectorAll('#tariffTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tariffTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCalcCat(btn.dataset.cat);
       });
-      el.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        const dx = e.clientX - startX, dy = e.clientY - startY; moved = Math.hypot(dx, dy);
-        const sr = stage.getBoundingClientRect();
-        el.style.left = (Math.max(0, Math.min(sr.width - el.offsetWidth, origLeft + dx)) / sr.width * 100).toFixed(2) + '%';
-        el.style.top = (Math.max(0, Math.min(sr.height - el.offsetHeight, origTop + dy)) / sr.height * 100).toFixed(2) + '%';
-      });
-      const finish = () => { if (!dragging) return; dragging = false; el.classList.remove('dragging'); if (moved < 6) openCardImg(el); };
-      el.addEventListener('pointerup', finish); el.addEventListener('pointercancel', finish);
-      el.addEventListener('click', () => { if (window.innerWidth <= 960) openCardImg(el); });
     });
+    renderCalcCat('vizitki');
 
-    // === 9. КАЛЬКУЛЯТОР ЦЕН (BYN) ===
-    document.querySelectorAll('.price-scope').forEach(scope => {
-      const items = scope.querySelectorAll('.price-item'), addons = scope.querySelectorAll('.addon-chip');
-      const totalEl = scope.querySelector('.order-sum'), btn = scope.querySelector('.order-btn');
-      function update() {
-        const active = scope.querySelector('.price-item.selected') || items[0];
-        let sum = Number(active?.dataset.price || 0);
-        const parts = [active?.dataset.name || 'Дизайн-макет'];
-        addons.forEach(a => { if (a.classList.contains('active')) { sum += Number(a.dataset.price || 0); parts.push(a.dataset.name); } });
-        if (totalEl) totalEl.innerHTML = `от ${sum} <span>BYN</span>`;
-        if (btn) btn.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(`Здравствуйте! Интересует дизайн и подготовка к печати: ${parts.join(', ')} (ориентир от ${sum} BYN).`)}`;
-      }
-      items.forEach(it => it.addEventListener('click', () => { items.forEach(x => x.classList.remove('selected')); it.classList.add('selected'); update(); }));
-      addons.forEach(a => a.addEventListener('click', () => { a.classList.toggle('active'); update(); }));
-      update();
-    });
-
-    // === 10. ИЗЯЩНАЯ ВАЙБКОДЕР-ПЕЧАТЬ ===
+    // === 7. КНОПКА ВАЙБКОДЕРА ===
     (function initVibe() {
       const btn = document.getElementById('vibeBtn'), status = document.getElementById('vibeStatus');
       const notes = [
-        'собрано легко, как узор на морозном стекле',
-        'идеальные кривые и безупречный вайб',
-        'ни один пиксель не нарушил гармонию',
-        'зимняя элегантность 300 DPI'
+        'снег падает ровно, а кривые ещё ровнее',
+        'прошли сквозь метель и вышли на чистый лёд',
+        'вайбкодинг высшей пробы • 300 DPI',
+        'ни один макет не провалился под лёд'
       ];
       let clicks = 0;
       btn.addEventListener('click', () => {
         clicks++;
-        const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        spawnFrostBloom(cx, cy - 34, 58);
-        for (let i = 0; i < 18; i++) {
-          const ang = -Math.PI * Math.random() - (Math.random() - 0.5) * 0.6, spd = 2 + Math.random() * 3.8;
-          trails.push({ x: cx + (Math.random() - 0.5) * 80, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, r: 5 + Math.random() * 6, rot: Math.random() * Math.PI, a: 0.9, decay: 0.012, grav: true, crystal: true });
-        }
+        const r = btn.getBoundingClientRect();
+        spawnSnowPuff(r.left + r.width / 2, r.top, 26, '245,185,113');
         status.textContent = `вайб +${clicks * 100}% • ${notes[(clicks - 1) % notes.length]}`;
       });
     })();
-
-    // === 11. ПОЯВЛЕНИЕ СЕКЦИЙ ===
-    const observer = new IntersectionObserver(entries => { entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }); }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
